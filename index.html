@@ -1,710 +1,699 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CONDO GAME ✦</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090719">
+<title>CONDO GAME ✦</title>
 
-  <style>
-    :root {
-      --pink: #ff35b8;
-      --purple: #8d4dff;
-      --dark: #090719;
-      --text: #fff;
-      --muted: #c9b9dc;
-    }
+<style>
+:root{
+  --pink:#ff35b8;
+  --light:#ffc2e8;
+  --purple:#914dff;
+  --dark:#090719;
+  --muted:#d0c0dc;
+}
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
 
-    body {
-      min-height: 100vh;
-      overflow-x: hidden;
-      color: var(--text);
-      background:
-        radial-gradient(circle at 10% 10%, #6428a855, transparent 30%),
-        radial-gradient(circle at 90% 85%, #ff168055, transparent 30%),
-        linear-gradient(135deg, #090719, #17102f, #090719);
-      font-family: Arial, sans-serif;
-    }
+body{
+  min-height:100vh;
+  overflow-x:hidden;
+  color:white;
+  background:
+    radial-gradient(circle at 10% 10%,#6428a855,transparent 30%),
+    radial-gradient(circle at 90% 85%,#ff168055,transparent 30%),
+    linear-gradient(135deg,#090719,#17102f,#090719);
+  font-family:Arial,sans-serif;
+}
 
-    button,
-    input,
-    a {
-      font-family: inherit;
-    }
+button,
+input,
+a{
+  font-family:inherit;
+  -webkit-tap-highlight-color:transparent;
+}
 
-    /* Bloqueia o conteúdo até o usuário digitar um nome */
-    body:not(.access-granted) .site,
-    body:not(.access-granted) .music-player {
-      display: none;
-    }
+/* Esconde a página enquanto o usuário não entrar */
+body:not(.access-granted) .site,
+body:not(.access-granted) .music-player{
+  display:none;
+}
 
-    /* CORREÇÃO: esconde a tela roxa depois do acesso */
-    body.access-granted .access-screen {
-      display: none;
-    }
+/* Correção do acesso */
+body.access-granted .access-screen{
+  display:none;
+}
 
-    .access-screen {
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
-      display: grid;
-      place-items: center;
-      padding: 20px;
-      overflow: hidden;
-      background:
-        radial-gradient(circle at 15% 15%, #842cff66, transparent 35%),
-        radial-gradient(circle at 90% 85%, #ff269966, transparent 35%),
-        #090719;
-    }
+/* Tela de login */
+.access-screen{
+  position:fixed;
+  inset:0;
+  z-index:9999;
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+  padding:20px;
+  background:
+    linear-gradient(rgba(8,9,22,.58),rgba(8,9,22,.74)),
+    url("https://i.pinimg.com/originals/b5/99/51/b5995164c68d44966a410d39903585cd.jpg")
+    center/cover no-repeat;
+}
 
-    .access-screen::before,
-    .access-screen::after {
-      content: "";
-      position: absolute;
-      width: 280px;
-      height: 280px;
-      border-radius: 50%;
-      filter: blur(65px);
-      opacity: .5;
-      animation: moveOrb 8s infinite alternate ease-in-out;
-    }
+.access-screen::before,
+.access-screen::after{
+  content:"";
+  position:absolute;
+  width:300px;
+  height:300px;
+  border-radius:50%;
+  filter:blur(65px);
+  opacity:.38;
+  animation:orb 8s ease-in-out infinite alternate;
+}
 
-    .access-screen::before {
-      top: -100px;
-      left: -80px;
-      background: #812dff;
-    }
+.access-screen::before{
+  top:-100px;
+  left:-80px;
+  background:#842dff;
+}
 
-    .access-screen::after {
-      right: -90px;
-      bottom: -100px;
-      background: #ff269e;
-      animation-delay: -3s;
-    }
+.access-screen::after{
+  right:-100px;
+  bottom:-100px;
+  background:#ff269e;
+  animation-delay:-3s;
+}
 
-    .access-card {
-      position: relative;
-      z-index: 2;
-      width: min(100%, 430px);
-      padding: 38px 28px 30px;
-      text-align: center;
-      border: 1px solid #ff9ce955;
-      border-radius: 30px;
-      background: linear-gradient(145deg, #38154fcc, #180c32f5);
-      box-shadow:
-        0 25px 80px #00000099,
-        0 0 40px #bb32ff33;
-      backdrop-filter: blur(20px);
-      animation: cardIn .7s ease;
-    }
+.access-card{
+  position:relative;
+  z-index:2;
+  width:min(100%,430px);
+  padding:38px 28px 30px;
+  text-align:center;
+  border:1px solid #ff9ce955;
+  border-radius:30px;
+  background:linear-gradient(145deg,#38154fe8,#180c32f2);
+  box-shadow:0 25px 80px #00000099,0 0 45px #bb32ff44;
+  backdrop-filter:blur(20px);
+  animation:cardIn .7s ease;
+}
 
-    .logo {
-      display: grid;
-      width: 80px;
-      height: 80px;
-      margin: 0 auto 22px;
-      place-items: center;
-      border-radius: 24px;
-      background: linear-gradient(145deg, #b834f2, #f02a95);
-      box-shadow: 0 0 35px #e22cd488;
-      font-size: 38px;
-      animation: float 4s infinite ease-in-out;
-    }
+.logo{
+  display:grid;
+  width:80px;
+  height:80px;
+  margin:0 auto 22px;
+  place-items:center;
+  border-radius:24px;
+  background:linear-gradient(145deg,#b834f2,#f02a95);
+  box-shadow:0 0 35px #e22cd488;
+  font-size:38px;
+  animation:float 4s ease-in-out infinite;
+}
 
-    .access-card h1 {
-      margin-bottom: 12px;
-      color: white;
-      font-size: clamp(25px, 7vw, 34px);
-    }
+.access-card h1{
+  margin-bottom:12px;
+  color:white;
+  font-size:clamp(25px,7vw,34px);
+}
 
-    .access-card p {
-      margin-bottom: 24px;
-      color: var(--muted);
-      line-height: 1.5;
-    }
+.access-card p{
+  margin:0 auto 24px;
+  color:var(--muted);
+  line-height:1.5;
+}
 
-    .access-form {
-      display: grid;
-      gap: 13px;
-    }
+.access-form{
+  display:grid;
+  gap:13px;
+}
 
-    .access-input {
-      width: 100%;
-      padding: 17px;
-      color: white;
-      border: 1px solid #ff8cde55;
-      border-radius: 15px;
-      outline: none;
-      background: #100721aa;
-      font-size: 15px;
-    }
+.access-input{
+  width:100%;
+  padding:17px;
+  color:white;
+  border:1px solid #ff8cde66;
+  border-radius:15px;
+  outline:none;
+  background:#100721cc;
+  font-size:15px;
+}
 
-    .access-input::placeholder {
-      color: #a693b7;
-    }
+.access-input::placeholder{
+  color:#a693b7;
+}
 
-    .access-input:focus {
-      border-color: #ff71d0;
-      box-shadow: 0 0 0 4px #ff71d022;
-    }
+.access-input:focus{
+  border-color:#ff71d0;
+  box-shadow:0 0 0 4px #ff71d022;
+}
 
-    .access-button {
-      padding: 17px;
-      color: white;
-      border: 1px solid #ffffff55;
-      border-radius: 15px;
-      background: linear-gradient(100deg, #a629e8, #ec278f, #8446ff);
-      background-size: 200% 100%;
-      box-shadow: 0 12px 28px #d925be55;
-      cursor: pointer;
-      font-size: 16px;
-      font-weight: bold;
-      transition: .2s;
-    }
+.access-button{
+  padding:17px;
+  color:white;
+  border:1px solid #ffffff55;
+  border-radius:15px;
+  background:linear-gradient(100deg,#a629e8,#ec278f,#8446ff);
+  background-size:200% 100%;
+  box-shadow:0 12px 28px #d925be55;
+  cursor:pointer;
+  font-size:16px;
+  font-weight:bold;
+  transition:.2s;
+}
 
-    .access-button:hover {
-      transform: translateY(-2px);
-      background-position: 100% 0;
-    }
+.access-button:hover{
+  transform:translateY(-2px);
+  background-position:100% 0;
+}
 
-    .notice {
-      margin: 18px 0 0 !important;
-      color: #9583a5 !important;
-      font-size: 11px;
-    }
+.notice{
+  margin:18px 0 0!important;
+  color:#9583a5!important;
+  font-size:11px!important;
+}
 
-    .site {
-      width: min(100%, 520px);
-      min-height: 100vh;
-      margin: auto;
-      padding: 20px 14px 120px;
-    }
+/* Página dos jogos */
+.site{
+  width:min(100%,520px);
+  min-height:100vh;
+  margin:auto;
+  padding:20px 14px 120px;
+}
 
-    .top {
-      display: flex;
-      justify-content: flex-end;
-      margin-bottom: 20px;
-    }
+.top{
+  display:flex;
+  justify-content:flex-end;
+  margin-bottom:20px;
+}
 
-    .more-button {
-      padding: 12px 18px;
-      color: white;
-      border: 1px solid #ffffff44;
-      border-radius: 999px;
-      background: #ffffff12;
-      cursor: pointer;
-      font-size: 12px;
-      font-weight: bold;
-    }
+.more-button{
+  padding:12px 18px;
+  color:white;
+  border:1px solid #ffffff44;
+  border-radius:999px;
+  background:#ffffff12;
+  cursor:pointer;
+  font-size:12px;
+  font-weight:bold;
+}
 
-    .profile-box {
-      padding: 28px 18px 25px;
-      text-align: center;
-      border: 1px solid #ffffff22;
-      border-radius: 28px;
-      background: #ffffff12;
-      box-shadow: 0 25px 65px #00000055;
-      backdrop-filter: blur(18px);
-    }
+.profile-box{
+  padding:28px 18px 25px;
+  text-align:center;
+  border:1px solid #ffffff22;
+  border-radius:28px;
+  background:#ffffff12;
+  box-shadow:0 25px 65px #00000055;
+  backdrop-filter:blur(18px);
+}
 
-    .avatar {
-      width: 142px;
-      height: 142px;
-      object-fit: cover;
-      margin-bottom: 16px;
-      border: 4px solid #ffc2e8;
-      border-radius: 24px;
-      box-shadow: 0 0 25px #ff55bb66;
-    }
+.avatar{
+  width:142px;
+  height:142px;
+  margin-bottom:16px;
+  object-fit:cover;
+  border:4px solid var(--light);
+  border-radius:24px;
+  box-shadow:0 0 25px #ff55bb66;
+}
 
-    .profile-box h2 {
-      color: #ffc2e8;
-      font-size: 30px;
-      letter-spacing: 2px;
-      text-shadow: 0 0 20px #ff55bb99;
-    }
+.profile-box h2{
+  color:var(--light);
+  font-size:30px;
+  letter-spacing:2px;
+  text-shadow:0 0 20px #ff55bb99;
+}
 
-    .subtitle {
-      margin-top: 8px;
-      color: var(--muted);
-      font-size: 12px;
-      letter-spacing: 4px;
-      text-transform: uppercase;
-    }
+.subtitle{
+  margin-top:8px;
+  color:var(--muted);
+  font-size:12px;
+  letter-spacing:4px;
+  text-transform:uppercase;
+}
 
-    .games {
-      display: grid;
-      gap: 14px;
-      margin-top: 18px;
-    }
+.games{
+  display:grid;
+  gap:14px;
+  margin-top:18px;
+}
 
-    .game {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      min-height: 68px;
-      padding: 15px 20px;
-      color: white;
-      text-decoration: none;
-      border: 1px solid #ffffff2d;
-      border-radius: 18px;
-      background: linear-gradient(110deg, #ff7ac844, #7d62e044);
-      box-shadow: 0 12px 25px #00000044;
-      font-weight: bold;
-      transition: .2s;
-    }
+.game{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  min-height:68px;
+  padding:15px 20px;
+  color:white;
+  text-decoration:none;
+  border:1px solid #ffffff2d;
+  border-radius:18px;
+  background:linear-gradient(110deg,#ff7ac844,#7d62e044);
+  box-shadow:0 12px 25px #00000044;
+  font-weight:bold;
+  transition:.2s;
+}
 
-    .game:hover {
-      transform: translateY(-3px);
-      border-color: #ffc2e8;
-    }
+.game:hover{
+  transform:translateY(-3px);
+  border-color:var(--light);
+}
 
-    .game-icon {
-      display: grid;
-      width: 38px;
-      height: 38px;
-      place-items: center;
-      border-radius: 13px;
-      background: #ffffff22;
-      font-size: 20px;
-    }
+.game-icon{
+  display:grid;
+  width:38px;
+  height:38px;
+  place-items:center;
+  border-radius:13px;
+  background:#ffffff22;
+  font-size:20px;
+}
 
-    .game-name {
-      flex: 1;
-      letter-spacing: 1px;
-    }
+.game-name{
+  flex:1;
+  letter-spacing:1px;
+}
 
-    .arrow {
-      color: #ffc2e8;
-      font-size: 24px;
-    }
+.arrow{
+  color:var(--light);
+  font-size:24px;
+}
 
-    .footer {
-      margin-top: 16px;
-      padding: 18px;
-      color: var(--muted);
-      text-align: center;
-      border: 1px solid #ffffff22;
-      border-radius: 18px;
-      background: #ffffff0d;
-      font-size: 11px;
-      font-weight: bold;
-      letter-spacing: 2px;
-      line-height: 1.8;
-    }
+.footer{
+  margin-top:16px;
+  padding:18px;
+  color:var(--muted);
+  text-align:center;
+  border:1px solid #ffffff22;
+  border-radius:18px;
+  background:#ffffff0d;
+  font-size:11px;
+  font-weight:bold;
+  letter-spacing:2px;
+  line-height:1.8;
+}
 
-    .footer strong {
-      color: #ffc2e8;
-    }
+.footer strong{
+  color:var(--light);
+}
 
-    .music-player {
-      position: fixed;
-      right: 14px;
-      bottom: 14px;
-      left: 14px;
-      z-index: 20;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      width: min(calc(100% - 28px), 520px);
-      margin: auto;
-      padding: 12px 14px;
-      border: 1px solid #ffffff33;
-      border-radius: 21px;
-      background: #181235f2;
-      box-shadow: 0 16px 40px #00000088;
-      backdrop-filter: blur(20px);
-    }
+/* Player de música */
+.music-player{
+  position:fixed;
+  right:14px;
+  bottom:14px;
+  left:14px;
+  z-index:20;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  width:min(calc(100% - 28px),520px);
+  margin:auto;
+  padding:12px 14px;
+  border:1px solid #ffffff33;
+  border-radius:21px;
+  background:#181235f2;
+  box-shadow:0 16px 40px #00000088;
+  backdrop-filter:blur(20px);
+}
 
-    .play-button {
-      display: grid;
-      width: 44px;
-      height: 44px;
-      flex: 0 0 44px;
-      place-items: center;
-      color: #2b193e;
-      border: 0;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #ffc2e8, white);
-      cursor: pointer;
-      font-size: 18px;
-      font-weight: bold;
-    }
+.play-button{
+  display:grid;
+  width:44px;
+  height:44px;
+  flex:0 0 44px;
+  place-items:center;
+  color:#2b193e;
+  border:0;
+  border-radius:50%;
+  background:linear-gradient(135deg,var(--light),white);
+  cursor:pointer;
+  font-size:18px;
+  font-weight:bold;
+}
 
-    .music-info {
-      min-width: 0;
-      flex: 1;
-    }
+.music-info{
+  min-width:0;
+  flex:1;
+}
 
-    .now-playing {
-      margin-bottom: 4px;
-      color: #ffc2e8;
-      font-size: 10px;
-      font-weight: bold;
-      letter-spacing: 2px;
-    }
+.now-playing{
+  margin-bottom:4px;
+  color:var(--light);
+  font-size:10px;
+  font-weight:bold;
+  letter-spacing:2px;
+}
 
-    .music-title {
-      overflow: hidden;
-      color: white;
-      font-size: 12px;
-      font-weight: bold;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
+.music-title{
+  overflow:hidden;
+  color:white;
+  font-size:12px;
+  font-weight:bold;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
 
-    .volume {
-      width: 75px;
-      accent-color: var(--pink);
-    }
+.volume{
+  width:75px;
+  accent-color:var(--pink);
+}
 
-    .modal {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      place-items: center;
-      padding: 20px;
-      background: #050310cc;
-    }
+/* Modal */
+.modal{
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:100;
+  place-items:center;
+  padding:20px;
+  background:#050310cc;
+}
 
-    .modal.open {
-      display: grid;
-    }
+.modal.open{
+  display:grid;
+}
 
-    .modal-box {
-      position: relative;
-      width: min(100%, 400px);
-      padding: 34px 25px;
-      text-align: center;
-      border-radius: 25px;
-      background: linear-gradient(145deg, #342461, #1e173d);
-      box-shadow: 0 25px 80px #00000099;
-    }
+.modal-box{
+  position:relative;
+  width:min(100%,400px);
+  padding:34px 25px;
+  text-align:center;
+  border-radius:25px;
+  background:linear-gradient(145deg,#342461,#1e173d);
+  box-shadow:0 25px 80px #00000099;
+}
 
-    .close {
-      position: absolute;
-      top: 12px;
-      right: 13px;
-      width: 34px;
-      height: 34px;
-      color: white;
-      border: 0;
-      border-radius: 50%;
-      background: #ffffff1a;
-      cursor: pointer;
-      font-size: 22px;
-    }
+.close{
+  position:absolute;
+  top:12px;
+  right:13px;
+  width:34px;
+  height:34px;
+  color:white;
+  border:0;
+  border-radius:50%;
+  background:#ffffff1a;
+  cursor:pointer;
+  font-size:22px;
+}
 
-    .modal-box h2 {
-      margin-bottom: 18px;
-      color: #ffc2e8;
-      font-size: 21px;
-    }
+.modal-box h2{
+  margin-bottom:18px;
+  color:var(--light);
+  font-size:21px;
+}
 
-    .modal-box p {
-      margin-bottom: 22px;
-      color: var(--muted);
-      line-height: 1.5;
-    }
+.modal-box p{
+  margin-bottom:22px;
+  color:var(--muted);
+  line-height:1.5;
+}
 
-    .group-button {
-      display: inline-block;
-      padding: 13px 25px;
-      color: #25183e;
-      border-radius: 999px;
-      background: linear-gradient(135deg, #ffc2e8, white);
-      text-decoration: none;
-      font-weight: bold;
-    }
+.group-button{
+  display:inline-block;
+  padding:13px 25px;
+  color:#25183e;
+  border-radius:999px;
+  background:linear-gradient(135deg,var(--light),white);
+  text-decoration:none;
+  font-weight:bold;
+}
 
-    @keyframes moveOrb {
-      from {
-        transform: translate(0, 0) scale(1);
-      }
+@keyframes orb{
+  from{transform:translate(0,0) scale(1)}
+  to{transform:translate(50px,35px) scale(1.2)}
+}
 
-      to {
-        transform: translate(50px, 35px) scale(1.2);
-      }
-    }
+@keyframes cardIn{
+  from{opacity:0;transform:translateY(24px) scale(.96)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
 
-    @keyframes cardIn {
-      from {
-        opacity: 0;
-        transform: translateY(24px) scale(.96);
-      }
+@keyframes float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-8px)}
+}
 
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
-    }
+@media(max-width:600px){
+  .avatar{
+    width:122px;
+    height:122px;
+  }
 
-    @keyframes float {
-      0%, 100% {
-        transform: translateY(0);
-      }
-
-      50% {
-        transform: translateY(-8px);
-      }
-    }
-
-    @media (max-width: 600px) {
-      .avatar {
-        width: 122px;
-        height: 122px;
-      }
-
-      .volume {
-        width: 60px;
-      }
-    }
-  </style>
+  .volume{
+    width:60px;
+  }
+}
+</style>
 </head>
 
 <body>
 
-  <section class="access-screen">
-    <div class="access-card">
-      <div class="logo">✦</div>
+<section class="access-screen">
+  <div class="access-card">
 
-      <h1>Welcome to Condo Games</h1>
+    <div class="logo">✦</div>
 
-      <p>
-        Enter a display name to access the games.
-      </p>
+    <h1>Welcome to Condo Games</h1>
 
-      <form id="access-form" class="access-form">
-        <input
-          id="display-name"
-          class="access-input"
-          type="text"
-          maxlength="24"
-          placeholder="Your display name"
-          autocomplete="nickname"
-          required
-        >
+    <p>
+      Enter a display name to access the games.
+    </p>
 
-        <button class="access-button" type="submit">
-          Enter Games
-        </button>
-      </form>
+    <form id="access-form" class="access-form">
+      <input
+        id="display-name"
+        class="access-input"
+        type="text"
+        maxlength="24"
+        placeholder="Your display name"
+        autocomplete="nickname"
+        required
+      >
 
-      <p class="notice">
-        Your name stays on this device and is not sent anywhere.
-      </p>
-    </div>
-  </section>
-
-  <main class="site">
-
-    <div class="top">
-      <button id="open-modal" class="more-button" type="button">
-        🎮 MORE GAMES
+      <button class="access-button" type="submit">
+        Enter Games
       </button>
-    </div>
+    </form>
 
-    <header class="profile-box">
-      <img
-        class="avatar"
-        src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663962118206/UJMtYFIHhiMIYzDV.jpeg"
-        alt="Avatar CONDO GAME"
-      >
+    <p class="notice">
+      Your name stays on this device and is not sent anywhere.
+    </p>
 
-      <h2>⍣ CONDO GAME 🍥 ⍣</h2>
-      <p class="subtitle">Best condo games</p>
-    </header>
+  </div>
+</section>
 
-    <nav class="games">
+<main class="site">
 
-      <a
-        class="game"
-        href="https://www.roblox.com/games/139745773615455/Untitled-Cons-Game-UPD?privateServerLinkCode=17995413515105113787145738254759"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        <span class="game-icon">🍑</span>
-        <span class="game-name">1° GAME</span>
-        <span class="arrow">↗</span>
-      </a>
-
-      <a
-        class="game"
-        href="https://www.roblox.com/games/139410450104051/Chat-with-AI-Emiko?privateServerLinkCode=17995413515105113787145738254759"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        <span class="game-icon">🍑</span>
-        <span class="game-name">2° GAME</span>
-        <span class="arrow">↗</span>
-      </a>
-
-      <a
-        class="game"
-        href="https://www.roblox.com/games/110351569067280/DO-NOT-JOIN?privateServerLinkCode=17995413515105113787145738254759"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        <span class="game-icon">🍑</span>
-        <span class="game-name">3° GAME</span>
-        <span class="arrow">↗</span>
-      </a>
-
-    </nav>
-
-    <div class="footer">
-      <strong>+3 GAMES</strong><br>
-      MORE GAMES COMING SOON
-    </div>
-
-  </main>
-
-  <section class="music-player">
-
-    <button
-      id="music-button"
-      class="play-button"
-      type="button"
-      aria-label="Play music"
-    >
-      ▶
+  <div class="top">
+    <button id="open-modal" class="more-button" type="button">
+      🎮 MORE GAMES
     </button>
+  </div>
 
-    <div class="music-info">
-      <div class="now-playing">NOW PLAYING</div>
-      <div class="music-title">
-        It's late at night and you're listening to lofi
-      </div>
-    </div>
-
-    <input
-      id="music-volume"
-      class="volume"
-      type="range"
-      min="0"
-      max="1"
-      step="0.01"
-      value="0.7"
-      aria-label="Volume"
+  <header class="profile-box">
+    <img
+      class="avatar"
+      src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663962118206/UJMtYFIHhiMIYzDV.jpeg"
+      alt="Avatar CONDO GAME"
     >
 
-    <audio
-      id="music"
-      src="https://files.manuscdn.com/user_upload_by_module/session_file/310519664088828430/WfeOUQIKszRVkgnm.mp3"
-      preload="auto"
-      playsinline
-    ></audio>
+    <h2>⍣ CONDO GAME 🍥 ⍣</h2>
+    <p class="subtitle">Best condo games</p>
+  </header>
 
-  </section>
+  <nav class="games">
 
-  <div id="modal" class="modal">
-    <div class="modal-box">
+    <a
+      class="game"
+      href="https://www.roblox.com/games/139745773615455/Untitled-Cons-Game-UPD?privateServerLinkCode=17995413515105113787145738254759"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <span class="game-icon">🍑</span>
+      <span class="game-name">1° GAME</span>
+      <span class="arrow">↗</span>
+    </a>
 
-      <button id="close-modal" class="close" type="button">
-        ×
-      </button>
+    <a
+      class="game"
+      href="https://www.roblox.com/games/139410450104051/Chat-with-AI-Emiko?privateServerLinkCode=17995413515105113787145738254759"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <span class="game-icon">🍑</span>
+      <span class="game-name">2° GAME</span>
+      <span class="arrow">↗</span>
+    </a>
 
-      <h2>🔓 Unlock More Games</h2>
+    <a
+      class="game"
+      href="https://www.roblox.com/games/110351569067280/DO-NOT-JOIN?privateServerLinkCode=17995413515105113787145738254759"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <span class="game-icon">🍑</span>
+      <span class="game-name">3° GAME</span>
+      <span class="arrow">↗</span>
+    </a>
 
-      <p>
-        More exclusive games and updates coming soon.
-      </p>
+  </nav>
 
-      <a class="group-button" href="#" target="_blank">
-        🎯 ENTER GROUP
-      </a>
+  <div class="footer">
+    <strong>+3 GAMES</strong><br>
+    MORE GAMES COMING SOON
+  </div>
 
+</main>
+
+<section class="music-player">
+
+  <button
+    id="music-button"
+    class="play-button"
+    type="button"
+    aria-label="Play music"
+  >
+    ▶
+  </button>
+
+  <div class="music-info">
+    <div class="now-playing">NOW PLAYING</div>
+    <div class="music-title">
+      It's late at night and you're listening to lofi
     </div>
   </div>
 
-  <script>
-    const accessForm = document.getElementById("access-form");
-    const displayName = document.getElementById("display-name");
+  <input
+    id="music-volume"
+    class="volume"
+    type="range"
+    min="0"
+    max="1"
+    step="0.01"
+    value="0.7"
+    aria-label="Volume"
+  >
 
-    const savedName = localStorage.getItem("condo_display_name");
+  <audio
+    id="music"
+    src="https://files.manuscdn.com/user_upload_by_module/session_file/310519664088828430/WfeOUQIKszRVkgnm.mp3"
+    preload="auto"
+    playsinline
+  ></audio>
 
-    if (savedName) {
-      displayName.value = savedName;
-    }
+</section>
 
-    accessForm.addEventListener("submit", function(event) {
-      event.preventDefault();
+<div id="modal" class="modal">
+  <div class="modal-box">
 
-      const name = displayName.value.trim();
+    <button id="close-modal" class="close" type="button">
+      ×
+    </button>
 
-      if (!name) {
-        displayName.focus();
-        return;
-      }
+    <h2>🔓 Unlock More Games</h2>
 
-      localStorage.setItem("condo_display_name", name);
+    <p>
+      More exclusive games and updates coming soon.
+    </p>
 
-      // Libera para qualquer nickname preenchido
-      document.body.classList.add("access-granted");
-    });
+    <a class="group-button" href="#" target="_blank">
+      🎯 ENTER GROUP
+    </a>
 
-    const music = document.getElementById("music");
-    const musicButton = document.getElementById("music-button");
-    const musicVolume = document.getElementById("music-volume");
+  </div>
+</div>
 
-    music.volume = 0.7;
+<script>
+const accessForm = document.getElementById("access-form");
+const displayName = document.getElementById("display-name");
+const savedName = localStorage.getItem("condo_display_name");
 
-    musicButton.addEventListener("click", async function() {
-      if (music.paused) {
-        try {
-          music.currentTime = 0;
-          await music.play();
-          musicButton.textContent = "❚❚";
-          musicButton.setAttribute("aria-label", "Pause music");
-        } catch (error) {
-          musicButton.textContent = "▶";
-        }
-      } else {
-        music.pause();
-        musicButton.textContent = "▶";
-        musicButton.setAttribute("aria-label", "Play music");
-      }
-    });
+if (savedName) {
+  displayName.value = savedName;
+}
 
-    musicVolume.addEventListener("input", function() {
-      music.volume = Number(musicVolume.value);
-    });
+accessForm.addEventListener("submit", function(event) {
+  event.preventDefault();
 
-    music.addEventListener("ended", function() {
+  const name = displayName.value.trim();
+
+  if (!name) {
+    displayName.focus();
+    return;
+  }
+
+  localStorage.setItem("condo_display_name", name);
+
+  /* Qualquer nickname preenchido libera o site */
+  document.body.classList.add("access-granted");
+});
+
+const music = document.getElementById("music");
+const musicButton = document.getElementById("music-button");
+const musicVolume = document.getElementById("music-volume");
+
+music.volume = 0.7;
+
+musicButton.addEventListener("click", async function() {
+  if (music.paused) {
+    try {
+      music.currentTime = 0;
+      await music.play();
+
+      musicButton.textContent = "❚❚";
+      musicButton.setAttribute("aria-label", "Pause music");
+    } catch (error) {
       musicButton.textContent = "▶";
-      musicButton.setAttribute("aria-label", "Play music");
-    });
+    }
+  } else {
+    music.pause();
+    musicButton.textContent = "▶";
+    musicButton.setAttribute("aria-label", "Play music");
+  }
+});
 
-    const modal = document.getElementById("modal");
-    const openModal = document.getElementById("open-modal");
-    const closeModal = document.getElementById("close-modal");
+musicVolume.addEventListener("input", function() {
+  music.volume = Number(musicVolume.value);
+});
 
-    openModal.addEventListener("click", function() {
-      modal.classList.add("open");
-    });
+music.addEventListener("ended", function() {
+  musicButton.textContent = "▶";
+  musicButton.setAttribute("aria-label", "Play music");
+});
 
-    closeModal.addEventListener("click", function() {
-      modal.classList.remove("open");
-    });
+const modal = document.getElementById("modal");
+const openModal = document.getElementById("open-modal");
+const closeModal = document.getElementById("close-modal");
 
-    modal.addEventListener("click", function(event) {
-      if (event.target === modal) {
-        modal.classList.remove("open");
-      }
-    });
+openModal.addEventListener("click", function() {
+  modal.classList.add("open");
+});
 
-    document.addEventListener("keydown", function(event) {
-      if (event.key === "Escape") {
-        modal.classList.remove("open");
-      }
-    });
-  </script>
+closeModal.addEventListener("click", function() {
+  modal.classList.remove("open");
+});
+
+modal.addEventListener("click", function(event) {
+  if (event.target === modal) {
+    modal.classList.remove("open");
+  }
+});
+
+document.addEventListener("keydown", function(event) {
+  if (event.key === "Escape") {
+    modal.classList.remove("open");
+  }
+});
+</script>
 
 </body>
 </html>
