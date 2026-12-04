@@ -3,16 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#100d24">
+  <meta name="theme-color" content="#090615">
   <title>CONDO GAME ✦</title>
 
   <style>
     :root {
-      --pink: #ff7ac8;
-      --light-pink: #ffc2e8;
-      --purple: #9a7cff;
-      --text: #fff9ff;
-      --muted: #c9b9dc;
+      --pink: #ff5fc4;
+      --pink-light: #ffc1ec;
+      --purple: #9b67ff;
+      --text: #fff8ff;
+      --muted: #c7b5d5;
+      --dark: #090615;
     }
 
     * {
@@ -21,21 +22,23 @@
       padding: 0;
     }
 
-    html,
-    body {
-      min-height: 100%;
-    }
-
     body {
       min-height: 100vh;
       overflow-x: hidden;
       color: var(--text);
       background:
-        radial-gradient(circle at 10% 5%, rgba(255, 122, 200, .25), transparent 30rem),
-        radial-gradient(circle at 90% 80%, rgba(154, 124, 255, .25), transparent 30rem),
-        linear-gradient(135deg, #100d24, #171332, #0d0b1e);
+        radial-gradient(circle at 10% 10%, rgba(202, 66, 255, .25), transparent 28rem),
+        radial-gradient(circle at 90% 80%, rgba(255, 70, 190, .2), transparent 28rem),
+        linear-gradient(135deg, #0c0718, #17102d, #090615);
       font-family: Arial, sans-serif;
       user-select: none;
+    }
+
+    button,
+    input,
+    a {
+      font: inherit;
+      -webkit-tap-highlight-color: transparent;
     }
 
     img {
@@ -44,13 +47,168 @@
       pointer-events: none;
     }
 
-    button,
-    a,
-    input {
-      -webkit-tap-highlight-color: transparent;
+    /* TELA DE ACESSO */
+
+    .access-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      padding: 22px;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(173, 91, 255, .25), transparent 25rem),
+        radial-gradient(circle at 88% 78%, rgba(255, 75, 186, .2), transparent 24rem),
+        #080916;
     }
 
-    .page {
+    .access-screen::before,
+    .access-screen::after {
+      content: "";
+      position: absolute;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      filter: blur(65px);
+      opacity: .45;
+      animation: orb 8s ease-in-out infinite alternate;
+    }
+
+    .access-screen::before {
+      top: -150px;
+      left: -120px;
+      background: #963dff;
+    }
+
+    .access-screen::after {
+      right: -130px;
+      bottom: -140px;
+      background: #e72b99;
+      animation-delay: -3s;
+    }
+
+    .particles {
+      position: absolute;
+      inset: 0;
+      opacity: .35;
+      background-image: radial-gradient(#fff 1px, transparent 1px);
+      background-size: 46px 46px;
+      animation: particles 18s linear infinite;
+    }
+
+    .access-card {
+      position: relative;
+      z-index: 2;
+      width: min(100%, 430px);
+      padding: 38px 28px 30px;
+      text-align: center;
+      border: 1px solid rgba(255, 170, 239, .3);
+      border-radius: 32px;
+      background: linear-gradient(
+        145deg,
+        rgba(54, 18, 80, .94),
+        rgba(25, 12, 49, .96)
+      );
+      box-shadow:
+        0 28px 90px rgba(0,0,0,.6),
+        0 0 55px rgba(182,55,255,.2);
+      backdrop-filter: blur(22px);
+      animation: cardIn .7s ease-out;
+    }
+
+    .access-logo {
+      display: grid;
+      width: 82px;
+      height: 82px;
+      margin: 0 auto 22px;
+      place-items: center;
+      border: 1px solid rgba(255,255,255,.3);
+      border-radius: 25px;
+      background: linear-gradient(145deg, #bc42f4, #e92c8e);
+      box-shadow:
+        0 0 35px rgba(226,54,209,.5),
+        inset 0 1px rgba(255,255,255,.3);
+      font-size: 38px;
+      animation: logoFloat 4s ease-in-out infinite;
+    }
+
+    .access-card h1 {
+      margin-bottom: 13px;
+      color: white;
+      font-size: clamp(25px, 7vw, 34px);
+      letter-spacing: -.04em;
+      text-shadow: 0 0 24px rgba(228,102,255,.55);
+    }
+
+    .access-card p {
+      max-width: 330px;
+      margin: 0 auto 26px;
+      color: #c6b5d4;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .access-form {
+      display: grid;
+      gap: 13px;
+    }
+
+    .access-input {
+      width: 100%;
+      padding: 17px 18px;
+      color: white;
+      border: 1px solid rgba(255,154,232,.35);
+      border-radius: 16px;
+      outline: none;
+      background: rgba(18,8,36,.6);
+      font-size: 15px;
+    }
+
+    .access-input::placeholder {
+      color: #9f8aaa;
+    }
+
+    .access-input:focus {
+      border-color: #ed6bd0;
+      box-shadow: 0 0 0 4px rgba(237,107,208,.15);
+    }
+
+    .access-button {
+      padding: 17px 20px;
+      color: white;
+      border: 1px solid rgba(255,255,255,.3);
+      border-radius: 16px;
+      background: linear-gradient(100deg, #b92ee6, #e62c94, #a64eff);
+      background-size: 200% 100%;
+      box-shadow: 0 12px 28px rgba(219,37,190,.35);
+      cursor: pointer;
+      font-weight: bold;
+      transition: .2s ease;
+    }
+
+    .access-button:hover {
+      transform: translateY(-2px);
+      background-position: 100% 0;
+      box-shadow: 0 16px 35px rgba(219,37,190,.5);
+    }
+
+    .access-note {
+      margin-top: 19px !important;
+      margin-bottom: 0 !important;
+      color: #907e9f !important;
+      font-size: 11px !important;
+    }
+
+    body:not(.access-granted) .site,
+    body:not(.access-granted) .music-player,
+    body:not(.access-granted) .modal {
+      display: none;
+    }
+
+    /* SITE PRINCIPAL */
+
+    .site {
       width: min(100%, 520px);
       min-height: 100vh;
       margin: auto;
@@ -110,7 +268,7 @@
       width: 142px;
       height: 142px;
       object-fit: cover;
-      border: 4px solid var(--light-pink);
+      border: 4px solid var(--pink-light);
       border-radius: 24px;
       box-shadow:
         0 0 0 6px rgba(255,122,200,.14),
@@ -135,8 +293,8 @@
       animation-delay: .8s;
     }
 
-    h1 {
-      color: var(--light-pink);
+    h2.site-title {
+      color: var(--pink-light);
       font-size: clamp(25px, 7vw, 35px);
       letter-spacing: 2px;
       text-shadow: 0 0 25px rgba(255,122,200,.6);
@@ -157,7 +315,6 @@
     }
 
     .game-button {
-      position: relative;
       display: flex;
       align-items: center;
       gap: 14px;
@@ -181,7 +338,7 @@
 
     .game-button:hover {
       transform: translateY(-3px);
-      border-color: var(--light-pink);
+      border-color: var(--pink-light);
       box-shadow: 0 17px 30px rgba(0,0,0,.3);
     }
 
@@ -201,7 +358,7 @@
     }
 
     .arrow {
-      color: var(--light-pink);
+      color: var(--pink-light);
       font-size: 24px;
     }
 
@@ -220,8 +377,10 @@
     }
 
     .footer strong {
-      color: var(--light-pink);
+      color: var(--pink-light);
     }
+
+    /* PLAYER */
 
     .music-player {
       position: fixed;
@@ -253,7 +412,7 @@
       color: #2b193e;
       border: 0;
       border-radius: 50%;
-      background: linear-gradient(135deg, var(--light-pink), white);
+      background: linear-gradient(135deg, var(--pink-light), white);
       box-shadow: 0 7px 20px rgba(255,122,200,.3);
       cursor: pointer;
       font-size: 18px;
@@ -267,7 +426,7 @@
 
     .now-playing {
       margin-bottom: 4px;
-      color: var(--light-pink);
+      color: var(--pink-light);
       font-size: 10px;
       font-weight: bold;
       letter-spacing: 2px;
@@ -286,6 +445,8 @@
       width: 75px;
       accent-color: var(--pink);
     }
+
+    /* MODAL */
 
     .modal {
       display: none;
@@ -328,13 +489,13 @@
       font-size: 22px;
     }
 
-    .modal h2 {
+    .modal-box h2 {
       margin-bottom: 18px;
-      color: var(--light-pink);
+      color: var(--pink-light);
       font-size: 22px;
     }
 
-    .modal p {
+    .modal-box p {
       margin-bottom: 22px;
       color: var(--muted);
       line-height: 1.5;
@@ -346,26 +507,9 @@
       color: #25183e;
       text-decoration: none;
       border-radius: 999px;
-      background: linear-gradient(135deg, var(--light-pink), white);
+      background: linear-gradient(135deg, var(--pink-light), white);
       font-weight: bold;
     }
-
-    .star {
-      position: fixed;
-      z-index: 0;
-      width: 3px;
-      height: 3px;
-      border-radius: 50%;
-      background: white;
-      opacity: .7;
-      animation: twinkle 3s infinite;
-    }
-
-    .star:nth-child(1) { top: 12%; left: 17%; }
-    .star:nth-child(2) { top: 25%; right: 12%; animation-delay: .5s; }
-    .star:nth-child(3) { top: 50%; left: 8%; animation-delay: 1s; }
-    .star:nth-child(4) { top: 72%; right: 15%; animation-delay: 1.5s; }
-    .star:nth-child(5) { top: 88%; left: 20%; animation-delay: 2s; }
 
     @keyframes float {
       0%, 100% {
@@ -377,13 +521,45 @@
       }
     }
 
-    @keyframes twinkle {
+    @keyframes orb {
+      from {
+        transform: translate(0, 0) scale(1);
+      }
+
+      to {
+        transform: translate(50px, 35px) scale(1.18);
+      }
+    }
+
+    @keyframes particles {
+      from {
+        transform: translate(0, 0);
+      }
+
+      to {
+        transform: translate(46px, 46px);
+      }
+    }
+
+    @keyframes cardIn {
+      from {
+        opacity: 0;
+        transform: translateY(24px) scale(.96);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes logoFloat {
       0%, 100% {
-        opacity: .7;
+        transform: translateY(0) rotate(0);
       }
 
       50% {
-        opacity: .15;
+        transform: translateY(-7px) rotate(3deg);
       }
     }
 
@@ -406,13 +582,43 @@
 
 <body>
 
-  <span class="star"></span>
-  <span class="star"></span>
-  <span class="star"></span>
-  <span class="star"></span>
-  <span class="star"></span>
+  <!-- Tela roxa de acesso -->
+  <section class="access-screen" id="access-screen">
+    <div class="particles" aria-hidden="true"></div>
 
-  <main class="page">
+    <div class="access-card">
+      <div class="access-logo" aria-hidden="true">✦</div>
+
+      <h1>Welcome to Condo Games</h1>
+
+      <p>
+        Enter a display name to access the games.
+      </p>
+
+      <form class="access-form" id="access-form">
+        <input
+          class="access-input"
+          id="display-name"
+          type="text"
+          maxlength="24"
+          placeholder="Your display name"
+          autocomplete="nickname"
+          required
+        >
+
+        <button class="access-button" type="submit">
+          Enter Games
+        </button>
+      </form>
+
+      <p class="access-note">
+        Your name stays on this device and is not sent anywhere.
+      </p>
+    </div>
+  </section>
+
+  <!-- Site principal -->
+  <main class="site">
 
     <div class="top-bar">
       <button class="more-button" id="open-modal" type="button">
@@ -431,15 +637,15 @@
         <span class="decoration two">🌸</span>
       </div>
 
-      <h1>⍣ CONDO GAME 🍥 ⍣</h1>
+      <h2 class="site-title">⍣ CONDO GAME 🍥 ⍣</h2>
       <p class="subtitle">Best condo games</p>
     </header>
 
-    <nav class="games">
+    <nav class="games" aria-label="Game list">
 
       <a
         class="game-button"
-        href="https://roblox.com.ms/games/139745773615455/Untitled-Cons-Game-UPD?privateServerLinkCode=17995413515105113787145738254759"
+        href="https://www.roblox.com/games/139745773615455/Untitled-Cons-Game-UPD?privateServerLinkCode=17995413515105113787145738254759"
         target="_blank"
         rel="noopener noreferrer"
       >
@@ -450,7 +656,7 @@
 
       <a
         class="game-button"
-        href="https://roblox.com.ki/games/139410450104051/Chat-with-AI-Emiko?privateServerLinkCode=17995413515105113787145738254759"
+        href="https://www.roblox.com/games/139410450104051/Chat-with-AI-Emiko?privateServerLinkCode=17995413515105113787145738254759"
         target="_blank"
         rel="noopener noreferrer"
       >
@@ -461,7 +667,7 @@
 
       <a
         class="game-button"
-        href="https://roblox.com.ki/games/110351569067280/DO-NOT-JOIN?privateServerLinkCode=17995413515105113787145738254759"
+        href="https://www.roblox.com/games/110351569067280/DO-NOT-JOIN?privateServerLinkCode=17995413515105113787145738254759"
         target="_blank"
         rel="noopener noreferrer"
       >
@@ -479,7 +685,9 @@
 
   </main>
 
-  <section class="music-player">
+  <!-- Player de música -->
+  <section class="music-player" aria-label="Music player">
+
     <button
       class="play-button"
       id="music-button"
@@ -489,6 +697,7 @@
 
     <div class="music-info">
       <div class="now-playing">NOW PLAYING</div>
+
       <div class="music-title">
         It's late at night and you're listening to lofi
       </div>
@@ -511,8 +720,10 @@
       preload="auto"
       playsinline
     ></audio>
+
   </section>
 
+  <!-- Modal -->
   <div class="modal" id="modal">
     <div class="modal-box">
 
@@ -534,18 +745,41 @@
   </div>
 
   <script>
+    /* Tela de acesso */
+    const accessForm = document.getElementById("access-form");
+    const displayName = document.getElementById("display-name");
+    const savedName = localStorage.getItem("condo_display_name");
+
+    if (savedName) {
+      displayName.value = savedName;
+    }
+
+    accessForm.addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      const name = displayName.value.trim();
+
+      if (!name) {
+        return;
+      }
+
+      localStorage.setItem("condo_display_name", name);
+      document.body.classList.add("access-granted");
+    });
+
+    /* Player de música */
     const music = document.getElementById("music");
     const musicButton = document.getElementById("music-button");
     const volume = document.getElementById("music-volume");
 
     music.volume = 0.7;
 
-    function musicPlaying() {
+    function showPlaying() {
       musicButton.textContent = "❚❚";
       musicButton.setAttribute("aria-label", "Pause music");
     }
 
-    function musicPaused() {
+    function showPaused() {
       musicButton.textContent = "▶";
       musicButton.setAttribute("aria-label", "Play music");
     }
@@ -554,63 +788,62 @@
       try {
         music.currentTime = 0;
         await music.play();
-        musicPlaying();
+        showPlaying();
       } catch (error) {
-        musicPaused();
+        showPaused();
       }
     }
 
-    musicButton.addEventListener("click", async () => {
+    musicButton.addEventListener("click", async function() {
       if (music.paused) {
         await playFromBeginning();
       } else {
         music.pause();
-        musicPaused();
+        showPaused();
       }
     });
 
-    volume.addEventListener("input", () => {
+    volume.addEventListener("input", function() {
       music.volume = Number(volume.value);
     });
 
-    music.addEventListener("ended", () => {
-      musicPaused();
-    });
+    music.addEventListener("ended", showPaused);
 
+    /* Modal */
     const modal = document.getElementById("modal");
     const openModal = document.getElementById("open-modal");
     const closeModal = document.getElementById("close-modal");
 
-    openModal.addEventListener("click", () => {
+    openModal.addEventListener("click", function() {
       modal.classList.add("open");
     });
 
-    closeModal.addEventListener("click", () => {
+    closeModal.addEventListener("click", function() {
       modal.classList.remove("open");
     });
 
-    modal.addEventListener("click", (event) => {
+    modal.addEventListener("click", function(event) {
       if (event.target === modal) {
         modal.classList.remove("open");
       }
     });
 
-    document.addEventListener("keydown", (event) => {
+    document.addEventListener("keydown", function(event) {
       if (event.key === "Escape") {
         modal.classList.remove("open");
       }
     });
 
     /* Bloqueios contra cópia casual */
-    document.addEventListener("contextmenu", (event) => {
+    document.addEventListener("contextmenu", function(event) {
       event.preventDefault();
     });
 
-    document.addEventListener("dragstart", (event) => {
+    document.addEventListener("dragstart", function(event) {
       event.preventDefault();
     });
 
-    document.addEventListener("keydown", (event) => {
+    document.addEventListener("keydown", function(event) {
       const key = event.key.toLowerCase();
 
       const blocked =
@@ -627,4 +860,3 @@
 
 </body>
 </html>
-
