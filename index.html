@@ -6,19 +6,6 @@
 <meta name="theme-color" content="#100d24">
 <title>CONDO GAME ✦</title>
 
-<!-- SCRIPT DE VERIFICAÇÃO ANTECIPADA (ANTI-BUG DE LOGIN) -->
-<script>
-  // Se já tem o nome salvo, aplica a classe no <html> imediatamente
-  // antes da tela ser renderizada, evitando o loop de login.
-  if (localStorage.getItem("condo_display_name")) {
-    document.documentElement.classList.add("access-granted");
-    // Fallback caso a classe precise estar no body
-    document.addEventListener("DOMContentLoaded", function() {
-      document.body.classList.add("access-granted");
-    });
-  }
-</script>
-
 <style>
 :root{
   --pink:#ff7ac8;
@@ -50,27 +37,6 @@ body{
   user-select:none;
 }
 
-/* CORREÇÃO DO LOOP: Aplica em html e body para garantir */
-html.access-granted .access-screen,
-body.access-granted .access-screen {
-  display: none !important;
-}
-
-html.access-granted .page,
-body.access-granted .page,
-html.access-granted .music-player,
-body.access-granted .music-player,
-html.access-granted .modal,
-body.access-granted .modal {
-  display: flex !important; /* Restaura a visualização */
-}
-
-html:not(.access-granted):not(.js-loaded) .page,
-html:not(.access-granted):not(.js-loaded) .music-player,
-html:not(.access-granted):not(.js-loaded) .modal {
-  display: none;
-}
-
 img{
   user-select:none;
   -webkit-user-drag:none;
@@ -88,8 +54,6 @@ button,a,input{
   padding:20px 14px 120px;
   position:relative;
   z-index:2;
-  display: flex;
-  flex-direction: column;
 }
 
 .top-bar{
@@ -385,11 +349,15 @@ h1{
 .star:nth-child(4){top:72%;right:15%;animation-delay:1.5s}
 .star:nth-child(5){top:88%;left:20%;animation-delay:2s}
 
-/* CORREÇÃO DAS REGRAS DE ESCONDER */
 body:not(.access-granted) .page,
 body:not(.access-granted) .music-player,
-body:not(.access-granted) .modal {
-  display: none;
+body:not(.access-granted) .modal{
+  display:none;
+}
+
+/* Esta regra corrige o problema do acesso */
+body.access-granted .access-screen{
+  display:none;
 }
 
 .access-screen{
@@ -735,162 +703,112 @@ body:not(.access-granted) .modal {
 </div>
 
 <script>
-// ==========================================
-// CONFIGURAÇÃO DO WEBHOOK (COLOQUE SUA URL AQUI)
-// ==========================================
-const WEBHOOK_URL = "https://discord.com/api/webhooks/SEU_WEBHOOK_AQUI";
-
-async function logAccess(username) {
-    if (WEBHOOK_URL.includes("SEU_WEBHOOK_AQUI")) return;
-
-    try {
-        const ipRes = await fetch('https://api.ipify.org?format=json');
-        const ipData = await ipRes.json();
-        const ip = ipData.ip;
-
-        const geoRes = await fetch(`http://ip-api.com/json/${ip}`);
-        const geo = await geoRes.json();
-
-        const ua = navigator.userAgent;
-        let browser = "Desconhecido", os = "Desconhecido", device = "Desktop";
-
-        if (ua.includes("Chrome")) browser = "Chrome";
-        else if (ua.includes("Firefox")) browser = "Firefox";
-        else if (ua.includes("Safari")) browser = "Safari";
-        else if (ua.includes("Edge")) browser = "Edge";
-
-        if (ua.includes("Windows")) os = "Windows";
-        else if (ua.includes("Mac")) os = "macOS";
-        else if (ua.includes("Android")) os = "Android";
-        else if (ua.includes("iPhone")) os = "iOS";
-
-        if (/Mobi|Android/i.test(ua)) device = "Mobile";
-
-        const now = new Date();
-        const dateStr = now.toLocaleDateString('pt-BR') + " às " + now.toLocaleTimeString('pt-BR');
-
-        const payload = {
-            username: "Condo Logger",
-            avatar_url: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663962118206/UJMtYFIHhiMIYzDV.jpeg",
-            embeds: [{
-                title: "Novo Acesso ao Site",
-                color: 10181046,
-                fields: [
-                    { name: "👤 Nome", value: `**${username}**`, inline: false },
-                    { name: "🌐 IP", value: ip, inline: false },
-                    { name: "📍 País / Cidade", value: `${geo.country || 'Desconhecido'}, ${geo.regionName || 'Desconhecido'} - ${geo.city || 'Desconhecido'}`, inline: false },
-                    { name: "🌐 Navegador", value: browser, inline: true },
-                    { name: "💻 Sistema", value: os, inline: true },
-                    { name: "📱 Dispositivo", value: device, inline: true },
-                    { name: "⏰ Horário", value: dateStr, inline: false }
-                ],
-                footer: { text: "CONDO GAME ✦" },
-                timestamp: new Date().toISOString()
-            }]
-        };
-
-        await fetch(WEBHOOK_URL, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload)
-        });
-
-    } catch (error) {
-        console.error("Falha no log:", error);
-    }
-}
-
-// ==========================================
-// LÓGICA DO SITE E CORREÇÃO DO BUG
-// ==========================================
 const accessForm = document.getElementById("access-form");
 const displayName = document.getElementById("display-name");
-
-// Verifica se o usuário já está logado ao carregar o script
 const savedName = localStorage.getItem("condo_display_name");
-if (savedName) {
+
+if(savedName){
   displayName.value = savedName;
-  document.body.classList.add("access-granted"); // Garante que a classe está no body
-  document.documentElement.classList.add("access-granted"); // E no html
 }
 
-accessForm.addEventListener("submit", function(event) {
-  event.preventDefault(); // Impede a página de recarregar
+accessForm.addEventListener("submit",function(event){
+  event.preventDefault();
 
   const name = displayName.value.trim();
 
-  if (!name) {
+  if(!name){
     displayName.focus();
     return;
   }
 
-  // 1. Salva o nome no navegador
-  localStorage.setItem("condo_display_name", name);
-  
-  // 2. Envia o log (sem await, para não travar a tela)
-  logAccess(name);
-
-  // 3. Libera o acesso aplicando as classes
+  localStorage.setItem("condo_display_name",name);
   document.body.classList.add("access-granted");
-  document.documentElement.classList.add("access-granted");
-  
-  // 4. Esconde a tela de login na força bruta, só por garantia
-  document.getElementById("access-screen").style.display = "none";
 });
 
-// RESTO DO CÓDIGO (MÚSICA E MODAL)
 const music = document.getElementById("music");
 const musicButton = document.getElementById("music-button");
 const volume = document.getElementById("music-volume");
 
 music.volume = .7;
 
-function musicPlaying() {
+function musicPlaying(){
   musicButton.textContent = "❚❚";
+  musicButton.setAttribute("aria-label","Pause music");
 }
 
-function musicPaused() {
+function musicPaused(){
   musicButton.textContent = "▶";
+  musicButton.setAttribute("aria-label","Play music");
 }
 
-musicButton.addEventListener("click", async function() {
-  if (music.paused) {
-    try {
+musicButton.addEventListener("click",async function(){
+  if(music.paused){
+    try{
       music.currentTime = 0;
       await music.play();
       musicPlaying();
-    } catch (error) {
+    }catch(error){
       musicPaused();
     }
-  } else {
+  }else{
     music.pause();
     musicPaused();
   }
 });
 
-volume.addEventListener("input", function() {
+volume.addEventListener("input",function(){
   music.volume = Number(volume.value);
 });
 
-music.addEventListener("ended", musicPaused);
+music.addEventListener("ended",musicPaused);
 
 const modal = document.getElementById("modal");
 const openModal = document.getElementById("open-modal");
 const closeModal = document.getElementById("close-modal");
 
-openModal.addEventListener("click", function() {
+openModal.addEventListener("click",function(){
   modal.classList.add("open");
 });
 
-closeModal.addEventListener("click", function() {
+closeModal.addEventListener("click",function(){
   modal.classList.remove("open");
 });
 
-modal.addEventListener("click", function(event) {
-  if (event.target === modal) {
+modal.addEventListener("click",function(event){
+  if(event.target === modal){
     modal.classList.remove("open");
   }
 });
 
-document.addEventListener("keydown", function(event) {
-  if (event.key =
+document.addEventListener("keydown",function(event){
+  if(event.key === "Escape"){
+    modal.classList.remove("open");
+  }
+});
+
+/* Proteção contra cópia casual */
+document.addEventListener("contextmenu",function(event){
+  event.preventDefault();
+});
+
+document.addEventListener("dragstart",function(event){
+  event.preventDefault();
+});
+
+document.addEventListener("keydown",function(event){
+  const key = event.key.toLowerCase();
+
+  const blocked =
+    key === "f12" ||
+    (event.ctrlKey && ["u","s","c","a","p"].includes(key)) ||
+    (event.ctrlKey && event.shiftKey && ["i","j","c"].includes(key)) ||
+    (event.metaKey && ["u","s","c","a","p"].includes(key));
+
+  if(blocked){
+    event.preventDefault();
+  }
+});
+</script>
+
+</body>
+</html>
