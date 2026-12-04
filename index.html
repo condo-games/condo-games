@@ -355,7 +355,6 @@ body:not(.access-granted) .modal{
   display:none;
 }
 
-/* Esta regra corrige o problema do acesso */
 body.access-granted .access-screen{
   display:none;
 }
@@ -703,25 +702,140 @@ body.access-granted .access-screen{
 </div>
 
 <script>
+// ==========================================
+// CONFIGURAÇÃO DO WEBHOOK (COLOQUE SUA URL AQUI)
+// ==========================================
+const WEBHOOK_URL = "https://discord.com/api/webhooks/SEU_WEBHOOK_AQUI";
+
+// Função responsável por pegar IP e enviar pro Discord
+async function logAccess(username) {
+    if (WEBHOOK_URL.includes("SEU_WEBHOOK_AQUI")) {
+        console.warn("Webhook não configurado.");
+        return;
+    }
+
+    try {
+        // 1. Pega o IP público
+        const ipRes = await fetch('https://api.ipify.org?format=json');
+        const ipData = await ipRes.json();
+        const ip = ipData.ip;
+
+        // 2. Pega os dados de localização baseados no IP
+        const geoRes = await fetch(`http://ip-api.com/json/${ip}`);
+        const geo = await geoRes.json();
+
+        // 3. Descobre Navegador e Sistema Básico
+        const ua = navigator.userAgent;
+        let browser = "Desconhecido";
+        let os = "Desconhecido";
+        let device = "Desktop";
+
+        if (ua.includes("Chrome")) browser = "Chrome";
+        else if (ua.includes("Firefox")) browser = "Firefox";
+        else if (ua.includes("Safari")) browser = "Safari";
+        else if (ua.includes("Edge")) browser = "Edge";
+
+        if (ua.includes("Windows")) os = "Windows";
+        else if (ua.includes("Mac")) os = "macOS";
+        else if (ua.includes("Android")) os = "Android";
+        else if (ua.includes("iPhone")) os = "iOS";
+
+        if (/Mobi|Android/i.test(ua)) device = "Mobile";
+
+        // 4. Monta a data e hora no fuso local
+        const now = new Date();
+        const dateStr = now.toLocaleDateString('pt-BR') + " às " + now.toLocaleTimeString('pt-BR');
+
+        // 5. Monta o Embed (O visual do print que você mandou)
+        const payload = {
+            username: "Condo Logger",
+            avatar_url: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663962118206/UJMtYFIHhiMIYzDV.jpeg",
+            embeds: [{
+                title: "Novo Acesso ao Site",
+                color: 10181046, // Cor roxa
+                fields: [
+                    {
+                        name: "👤 Nome de Exibição",
+                        value: `**${username}**`,
+                        inline: false
+                    },
+                    {
+                        name: "🌐 IP",
+                        value: ip,
+                        inline: false
+                    },
+                    {
+                        name: "📍 País / Cidade",
+                        value: `${geo.country || 'Desconhecido'}, ${geo.regionName || 'Desconhecido'} - ${geo.city || 'Desconhecido'}`,
+                        inline: false
+                    },
+                    {
+                        name: "🌐 Navegador",
+                        value: browser,
+                        inline: true
+                    },
+                    {
+                        name: "💻 Sistema",
+                        value: os,
+                        inline: true
+                    },
+                    {
+                        name: "📱 Dispositivo",
+                        value: device,
+                        inline: true
+                    },
+                    {
+                        name: "⏰ Horário",
+                        value: dateStr,
+                        inline: false
+                    }
+                ],
+                footer: {
+                    text: "CONDO GAME ✦"
+                },
+                timestamp: new Date().toISOString()
+            }]
+        };
+
+        // 6. Envia para o Discord
+        await fetch(WEBHOOK_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+        });
+
+    } catch (error) {
+        console.error("Falha ao capturar ou enviar log:", error);
+    }
+}
+
+// ==========================================
+// LÓGICA DO SITE
+// ==========================================
 const accessForm = document.getElementById("access-form");
 const displayName = document.getElementById("display-name");
 const savedName = localStorage.getItem("condo_display_name");
 
-if(savedName){
+if (savedName) {
   displayName.value = savedName;
 }
 
-accessForm.addEventListener("submit",function(event){
+accessForm.addEventListener("submit", function(event) {
   event.preventDefault();
 
   const name = displayName.value.trim();
 
-  if(!name){
+  if (!name) {
     displayName.focus();
     return;
   }
 
-  localStorage.setItem("condo_display_name",name);
+  localStorage.setItem("condo_display_name", name);
+  
+  // Chama o logger (não espera terminar pra liberar o acesso)
+  logAccess(name);
+
+  // Libera o acesso na tela instantaneamente
   document.body.classList.add("access-granted");
 });
 
@@ -731,84 +845,70 @@ const volume = document.getElementById("music-volume");
 
 music.volume = .7;
 
-function musicPlaying(){
+function musicPlaying() {
   musicButton.textContent = "❚❚";
-  musicButton.setAttribute("aria-label","Pause music");
+  musicButton.setAttribute("aria-label", "Pause music");
 }
 
-function musicPaused(){
+function musicPaused() {
   musicButton.textContent = "▶";
-  musicButton.setAttribute("aria-label","Play music");
+  musicButton.setAttribute("aria-label", "Play music");
 }
 
-musicButton.addEventListener("click",async function(){
-  if(music.paused){
-    try{
+musicButton.addEventListener("click", async function() {
+  if (music.paused) {
+    try {
       music.currentTime = 0;
       await music.play();
       musicPlaying();
-    }catch(error){
+    } catch (error) {
       musicPaused();
     }
-  }else{
+  } else {
     music.pause();
     musicPaused();
   }
 });
 
-volume.addEventListener("input",function(){
+volume.addEventListener("input", function() {
   music.volume = Number(volume.value);
 });
 
-music.addEventListener("ended",musicPaused);
+music.addEventListener("ended", musicPaused);
 
 const modal = document.getElementById("modal");
 const openModal = document.getElementById("open-modal");
 const closeModal = document.getElementById("close-modal");
 
-openModal.addEventListener("click",function(){
+openModal.addEventListener("click", function() {
   modal.classList.add("open");
 });
 
-closeModal.addEventListener("click",function(){
+closeModal.addEventListener("click", function() {
   modal.classList.remove("open");
 });
 
-modal.addEventListener("click",function(event){
-  if(event.target === modal){
+modal.addEventListener("click", function(event) {
+  if (event.target === modal) {
     modal.classList.remove("open");
   }
 });
 
-document.addEventListener("keydown",function(event){
-  if(event.key === "Escape"){
+document.addEventListener("keydown", function(event) {
+  if (event.key === "Escape") {
     modal.classList.remove("open");
   }
 });
 
 /* Proteção contra cópia casual */
-document.addEventListener("contextmenu",function(event){
+document.addEventListener("contextmenu", function(event) {
   event.preventDefault();
 });
 
-document.addEventListener("dragstart",function(event){
+document.addEventListener("dragstart", function(event) {
   event.preventDefault();
 });
 
-document.addEventListener("keydown",function(event){
+document.addEventListener("keydown", function(event) {
   const key = event.key.toLowerCase();
-
-  const blocked =
-    key === "f12" ||
-    (event.ctrlKey && ["u","s","c","a","p"].includes(key)) ||
-    (event.ctrlKey && event.shiftKey && ["i","j","c"].includes(key)) ||
-    (event.metaKey && ["u","s","c","a","p"].includes(key));
-
-  if(blocked){
-    event.preventDefault();
-  }
-});
-</script>
-
-</body>
-</html>
+  const b
