@@ -1,24 +1,18 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#100d24">
-  <meta name="description" content="CONDO GAME — descubra jogos incríveis no Roblox.">
   <title>CONDO GAME ✦</title>
 
   <style>
     :root {
-      --bg: #100d24;
+      --pink: #ff7ac8;
+      --light-pink: #ffc2e8;
+      --purple: #9a7cff;
       --text: #fff9ff;
       --muted: #c9b9dc;
-      --pink: #ff7ac8;
-      --pink-light: #ffc2e8;
-      --violet: #9a7cff;
-      --card-border: rgba(255,255,255,.13);
-      --shadow: 0 24px 70px rgba(0,0,0,.42);
-      --radius-lg: 30px;
-      --radius-md: 18px;
     }
 
     * {
@@ -27,568 +21,243 @@
       padding: 0;
     }
 
-    html {
+    html,
+    body {
       min-height: 100%;
-      background: var(--bg);
     }
 
     body {
       min-height: 100vh;
       overflow-x: hidden;
       color: var(--text);
-      font-family: Inter, system-ui, sans-serif;
       background:
-        radial-gradient(circle at 15% 8%, rgba(255,122,200,.2), transparent 28rem),
-        radial-gradient(circle at 90% 75%, rgba(154,124,255,.2), transparent 30rem),
-        linear-gradient(135deg, #100d24 0%, #171332 52%, #0d0b1e 100%);
-
-      /* Proteção contra cópia casual */
-      -webkit-user-select: none;
-      user-select: none;
-    }
-
-    button,
-    a {
-      -webkit-tap-highlight-color: transparent;
-      -webkit-user-select: none;
-      user-select: none;
-    }
-
-    input,
-    audio {
-      -webkit-user-select: none;
+        radial-gradient(circle at 10% 5%, rgba(255, 122, 200, .25), transparent 30rem),
+        radial-gradient(circle at 90% 80%, rgba(154, 124, 255, .25), transparent 30rem),
+        linear-gradient(135deg, #100d24, #171332, #0d0b1e);
+      font-family: Arial, sans-serif;
       user-select: none;
     }
 
     img {
+      user-select: none;
       -webkit-user-drag: none;
-      user-drag: none;
       pointer-events: none;
     }
 
-    .kawaii-page {
-      min-height: 100vh;
-      position: relative;
-      display: flex;
-      justify-content: center;
-      padding: 28px 18px 42px;
-      isolation: isolate;
+    button,
+    a,
+    input {
+      -webkit-tap-highlight-color: transparent;
     }
 
-    .kawaii-page::before,
-    .kawaii-page::after {
-      content: "";
-      position: fixed;
-      z-index: -1;
-      width: 320px;
-      height: 320px;
-      border-radius: 50%;
-      filter: blur(75px);
-      opacity: .28;
-      pointer-events: none;
-    }
-
-    .kawaii-page::before {
-      top: -100px;
-      left: -110px;
-      background: var(--pink);
-    }
-
-    .kawaii-page::after {
-      right: -120px;
-      bottom: -80px;
-      background: var(--violet);
-    }
-
-    .kawaii-container {
+    .page {
       width: min(100%, 520px);
+      min-height: 100vh;
+      margin: auto;
+      padding: 20px 14px 120px;
       position: relative;
-      z-index: 10;
+      z-index: 2;
     }
 
-    .more-games-container {
+    .top-bar {
       display: flex;
       justify-content: flex-end;
       margin-bottom: 20px;
     }
 
-    .more-games-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 11px 16px;
-      border: 1px solid rgba(255,255,255,.2);
+    .more-button {
+      padding: 12px 18px;
+      color: white;
+      border: 1px solid rgba(255,255,255,.25);
       border-radius: 999px;
-      color: var(--text);
-      background: rgba(255,255,255,.09);
-      box-shadow:
-        0 10px 24px rgba(0,0,0,.2),
-        inset 0 1px 0 rgba(255,255,255,.16);
+      background: rgba(255,255,255,.1);
+      box-shadow: 0 8px 25px rgba(0,0,0,.25);
       cursor: pointer;
-      font: 700 11px/1 Inter, sans-serif;
-      letter-spacing: .12em;
-      transition: .18s ease;
-    }
-
-    .more-games-btn:hover {
-      transform: translateY(-2px);
-      background: rgba(255,122,200,.2);
-      border-color: rgba(255,194,232,.5);
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 1px;
     }
 
     .header {
-      position: relative;
-      overflow: hidden;
-      padding: 28px 24px 25px;
+      padding: 28px 18px 25px;
       text-align: center;
-      border: 1px solid var(--card-border);
-      border-radius: var(--radius-lg);
-      background: linear-gradient(
-        145deg,
-        rgba(255,255,255,.1),
-        rgba(255,255,255,.035)
-      );
-      box-shadow: var(--shadow), inset 0 1px 0 rgba(255,255,255,.13);
+      border: 1px solid rgba(255,255,255,.16);
+      border-radius: 30px;
+      background: rgba(255,255,255,.08);
+      box-shadow:
+        0 25px 65px rgba(0,0,0,.35),
+        inset 0 1px rgba(255,255,255,.15);
       backdrop-filter: blur(18px);
     }
 
-    .header::after {
-      content: "";
-      position: absolute;
-      right: -70px;
-      bottom: -95px;
-      width: 210px;
-      height: 210px;
-      border-radius: 50%;
-      background: rgba(255,122,200,.14);
-      filter: blur(8px);
-    }
-
-    .profile-container {
+    .profile {
       position: relative;
       display: inline-block;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
 
-    .profile-container::before {
+    .profile::before {
       content: "";
       position: absolute;
       inset: -9px;
-      border: 1px solid rgba(255,194,232,.45);
-      border-radius: 26px;
+      border: 1px solid rgba(255,194,232,.5);
+      border-radius: 28px;
       transform: rotate(5deg);
     }
 
-    .profile-pic {
+    .profile img {
       position: relative;
-      display: block;
       width: 142px;
       height: 142px;
       object-fit: cover;
-      border: 4px solid var(--pink-light);
+      border: 4px solid var(--light-pink);
       border-radius: 24px;
       box-shadow:
-        0 0 0 6px rgba(255,122,200,.12),
+        0 0 0 6px rgba(255,122,200,.14),
         0 15px 35px rgba(0,0,0,.35);
     }
 
-    .kawaii-decoration,
-    .bg-decoration,
-    .modal-decoration {
-      user-select: none;
-      pointer-events: none;
-    }
-
-    .kawaii-decoration {
+    .decoration {
       position: absolute;
-      z-index: 5;
-      font-size: 25px;
+      z-index: 2;
+      font-size: 26px;
       animation: float 3s ease-in-out infinite;
-      filter: drop-shadow(0 5px 8px rgba(0,0,0,.25));
     }
 
-    .decoration-1 {
-      top: -20px;
-      right: -17px;
-      animation-delay: .5s;
+    .decoration.one {
+      top: -22px;
+      right: -18px;
     }
 
-    .decoration-2 {
-      bottom: -17px;
+    .decoration.two {
+      bottom: -18px;
       left: -22px;
-      animation-delay: 1s;
+      animation-delay: .8s;
     }
 
-    .title {
-      position: relative;
-      z-index: 1;
-      margin-bottom: 7px;
-      color: var(--pink-light);
-      font: 900 clamp(25px,7vw,34px)/1.1 Inter, sans-serif;
-      letter-spacing: .06em;
-      text-shadow: 0 0 24px rgba(255,122,200,.48);
+    h1 {
+      color: var(--light-pink);
+      font-size: clamp(25px, 7vw, 35px);
+      letter-spacing: 2px;
+      text-shadow: 0 0 25px rgba(255,122,200,.6);
     }
 
     .subtitle {
-      position: relative;
-      z-index: 1;
+      margin-top: 8px;
       color: var(--muted);
-      font-size: 13px;
-      letter-spacing: .2em;
+      font-size: 12px;
+      letter-spacing: 4px;
       text-transform: uppercase;
     }
 
-    .links-container {
+    .games {
       display: grid;
-      gap: 13px;
-      margin: 18px 0;
+      gap: 14px;
+      margin-top: 18px;
     }
 
-    .link-button {
+    .game-button {
       position: relative;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      min-height: 66px;
+      gap: 14px;
+      min-height: 68px;
       padding: 15px 20px;
-      overflow: hidden;
-      color: var(--text);
+      color: white;
       text-decoration: none;
-      border: 1px solid rgba(255,255,255,.16);
-      border-radius: var(--radius-md);
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 19px;
       background: linear-gradient(
         110deg,
-        rgba(255,122,200,.22),
-        rgba(125,98,224,.2)
+        rgba(255,122,200,.28),
+        rgba(125,98,224,.25)
       );
       box-shadow:
-        0 12px 24px rgba(0,0,0,.22),
-        inset 0 1px 0 rgba(255,255,255,.13);
-      font-weight: 800;
-      letter-spacing: .05em;
-      transition: .18s ease;
+        0 12px 25px rgba(0,0,0,.25),
+        inset 0 1px rgba(255,255,255,.15);
+      font-weight: bold;
+      transition: .2s ease;
     }
 
-    .link-button::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        110deg,
-        transparent 20%,
-        rgba(255,255,255,.15) 50%,
-        transparent 80%
-      );
-      transform: translateX(-120%);
-      transition: transform .6s ease;
-    }
-
-    .link-button::after {
-      content: "↗";
-      position: relative;
-      color: var(--pink-light);
-      font-size: 20px;
-      transition: transform .18s ease;
-    }
-
-    .link-button:hover {
+    .game-button:hover {
       transform: translateY(-3px);
-      border-color: rgba(255,194,232,.55);
-      background: linear-gradient(
-        110deg,
-        rgba(255,122,200,.38),
-        rgba(125,98,224,.32)
-      );
-      box-shadow:
-        0 17px 30px rgba(0,0,0,.3),
-        0 0 24px rgba(255,122,200,.14);
+      border-color: var(--light-pink);
+      box-shadow: 0 17px 30px rgba(0,0,0,.3);
     }
 
-    .link-button:hover::before {
-      transform: translateX(120%);
-    }
-
-    .link-button:hover::after {
-      transform: translate(3px,-3px);
-    }
-
-    .link-button:active {
-      transform: translateY(0);
-    }
-
-    .link-emoji {
-      position: relative;
+    .game-icon {
       display: grid;
-      width: 35px;
-      height: 35px;
-      flex: 0 0 35px;
+      width: 38px;
+      height: 38px;
       place-items: center;
-      border-radius: 12px;
-      background: rgba(255,255,255,.13);
-      font-size: 18px;
+      border-radius: 13px;
+      background: rgba(255,255,255,.14);
+      font-size: 20px;
     }
 
-    .link-button span:nth-child(2) {
+    .game-number {
       flex: 1;
-      text-align: left;
+      letter-spacing: 1px;
     }
 
-    .footer-note {
-      padding: 17px;
+    .arrow {
+      color: var(--light-pink);
+      font-size: 24px;
+    }
+
+    .footer {
+      margin-top: 16px;
+      padding: 18px;
       color: var(--muted);
       text-align: center;
-      border: 1px solid var(--card-border);
-      border-radius: var(--radius-md);
-      background: rgba(255,255,255,.055);
+      border: 1px solid rgba(255,255,255,.14);
+      border-radius: 18px;
+      background: rgba(255,255,255,.06);
       font-size: 11px;
-      font-weight: 700;
-      letter-spacing: .16em;
+      font-weight: bold;
+      letter-spacing: 2px;
       line-height: 1.8;
     }
 
-    .footer-note strong {
-      color: var(--pink-light);
-    }
-
-    .bg-decoration {
-      position: fixed;
-      z-index: -1;
-      font-size: 24px;
-      opacity: .62;
-      animation: twinkle 4s infinite;
-    }
-
-    .decor-a {
-      top: 10%;
-      left: 5%;
-    }
-
-    .decor-b {
-      top: 27%;
-      right: 7%;
-      animation-delay: 1s;
-    }
-
-    .decor-c {
-      top: 53%;
-      left: 8%;
-      animation-delay: 2s;
-    }
-
-    .decor-d {
-      top: 75%;
-      right: 10%;
-      animation-delay: 3s;
-    }
-
-    .decor-e {
-      top: 88%;
-      left: 12%;
-      animation-delay: .5s;
-    }
-
-    .star-field {
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      pointer-events: none;
-    }
-
-    .star-field span {
-      position: absolute;
-      width: 3px;
-      height: 3px;
-      border-radius: 50%;
-      background: rgba(255,255,255,.75);
-      animation: twinkle 3s infinite;
-    }
-
-    .more-games-modal {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 1000;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      background: rgba(5,3,16,.76);
-      backdrop-filter: blur(9px);
-    }
-
-    .more-games-modal.is-open {
-      display: flex;
-    }
-
-    .more-games-content {
-      position: relative;
-      width: min(100%,410px);
-      padding: 34px 26px 28px;
-      overflow: hidden;
-      text-align: center;
-      border: 1px solid rgba(255,255,255,.26);
-      border-radius: 28px;
-      background: linear-gradient(145deg,#342461,#1e173d);
-      box-shadow:
-        0 25px 80px rgba(0,0,0,.55),
-        0 0 45px rgba(255,122,200,.18);
-      animation: modalFadeIn .26s ease-out;
-    }
-
-    .more-games-content::before {
-      content: "";
-      position: absolute;
-      width: 190px;
-      height: 190px;
-      top: -95px;
-      left: calc(50% - 95px);
-      border-radius: 50%;
-      background: rgba(255,122,200,.22);
-      filter: blur(22px);
-    }
-
-    .modal-decoration {
-      position: absolute;
-      font-size: 24px;
-      animation: float 3s ease-in-out infinite;
-    }
-
-    .decoration-top-left {
-      top: 16px;
-      left: 16px;
-    }
-
-    .decoration-top-right {
-      top: 16px;
-      right: 16px;
-      animation-delay: .5s;
-    }
-
-    .decoration-bottom-left {
-      bottom: 15px;
-      left: 16px;
-      animation-delay: 1s;
-    }
-
-    .decoration-bottom-right {
-      right: 16px;
-      bottom: 15px;
-      animation-delay: 1.5s;
-    }
-
-    .modal-title {
-      position: relative;
-      margin-bottom: 24px;
-      color: var(--pink-light);
-      font-size: 22px;
-      line-height: 1.3;
-    }
-
-    .modal-text {
-      position: relative;
-      margin-bottom: 24px;
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 1.6;
-    }
-
-    .enter-group-btn {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      padding: 13px 25px;
-      color: #25183e;
-      text-decoration: none;
-      border-radius: 999px;
-      background: linear-gradient(135deg,var(--pink-light),#fff);
-      box-shadow: 0 10px 25px rgba(255,122,200,.2);
-      font-size: 14px;
-      font-weight: 900;
-      transition: .18s ease;
-    }
-
-    .enter-group-btn:hover {
-      transform: translateY(-2px) scale(1.02);
-      box-shadow: 0 14px 30px rgba(255,122,200,.35);
-    }
-
-    .close-modal {
-      position: absolute;
-      z-index: 2;
-      top: 13px;
-      right: 13px;
-      display: grid;
-      width: 34px;
-      height: 34px;
-      place-items: center;
-      border: 1px solid rgba(255,255,255,.15);
-      border-radius: 50%;
-      color: var(--text);
-      background: rgba(255,255,255,.08);
-      cursor: pointer;
-      font-size: 23px;
-      line-height: 1;
-      transition: .18s ease;
-    }
-
-    .close-modal:hover {
-      transform: rotate(90deg);
-      background: rgba(255,122,200,.25);
-    }
-
-    .sr-only {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      margin: -1px;
-      overflow: hidden;
-      clip: rect(0,0,0,0);
-      white-space: nowrap;
-      border: 0;
+    .footer strong {
+      color: var(--light-pink);
     }
 
     .music-player {
       position: fixed;
-      right: 18px;
-      bottom: 18px;
-      left: 18px;
-      z-index: 500;
+      right: 14px;
+      bottom: 14px;
+      left: 14px;
+      z-index: 20;
       display: flex;
       align-items: center;
-      gap: 13px;
-      width: min(100% - 36px,520px);
-      margin: 0 auto;
-      padding: 11px 14px;
-      border: 1px solid rgba(255,255,255,.18);
-      border-radius: 20px;
-      background: rgba(24,18,53,.86);
+      gap: 12px;
+      width: min(calc(100% - 28px), 520px);
+      margin: auto;
+      padding: 12px 14px;
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 21px;
+      background: rgba(24,18,53,.94);
       box-shadow:
-        0 15px 40px rgba(0,0,0,.4),
-        inset 0 1px 0 rgba(255,255,255,.12);
-      backdrop-filter: blur(18px);
+        0 16px 40px rgba(0,0,0,.5),
+        inset 0 1px rgba(255,255,255,.13);
+      backdrop-filter: blur(20px);
     }
 
-    .music-toggle {
+    .play-button {
       display: grid;
-      width: 42px;
-      height: 42px;
-      flex: 0 0 42px;
+      width: 44px;
+      height: 44px;
+      flex: 0 0 44px;
       place-items: center;
+      color: #2b193e;
       border: 0;
       border-radius: 50%;
-      color: #2b193e;
-      background: linear-gradient(135deg,var(--pink-light),#fff);
-      box-shadow: 0 7px 18px rgba(255,122,200,.25);
+      background: linear-gradient(135deg, var(--light-pink), white);
+      box-shadow: 0 7px 20px rgba(255,122,200,.3);
       cursor: pointer;
       font-size: 18px;
-      transition: .18s ease;
-    }
-
-    .music-toggle:hover {
-      transform: scale(1.06);
-      box-shadow: 0 10px 24px rgba(255,122,200,.4);
+      font-weight: bold;
     }
 
     .music-info {
@@ -596,213 +265,237 @@
       flex: 1;
     }
 
-    .music-label {
-      margin-bottom: 3px;
-      color: var(--pink-light);
+    .now-playing {
+      margin-bottom: 4px;
+      color: var(--light-pink);
       font-size: 10px;
-      font-weight: 900;
-      letter-spacing: .14em;
-      text-transform: uppercase;
+      font-weight: bold;
+      letter-spacing: 2px;
     }
 
     .music-title {
       overflow: hidden;
-      color: var(--text);
+      color: white;
       font-size: 12px;
-      font-weight: 700;
+      font-weight: bold;
       text-overflow: ellipsis;
       white-space: nowrap;
     }
 
-    .volume-control {
-      width: 78px;
+    .volume {
+      width: 75px;
       accent-color: var(--pink);
-      cursor: pointer;
     }
 
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(5,3,16,.8);
+      backdrop-filter: blur(9px);
+    }
+
+    .modal.open {
+      display: flex;
+    }
+
+    .modal-box {
+      position: relative;
+      width: min(100%, 400px);
+      padding: 34px 25px;
+      text-align: center;
+      border: 1px solid rgba(255,255,255,.25);
+      border-radius: 28px;
+      background: linear-gradient(145deg, #342461, #1e173d);
+      box-shadow: 0 25px 80px rgba(0,0,0,.6);
+    }
+
+    .close {
+      position: absolute;
+      top: 12px;
+      right: 13px;
+      width: 34px;
+      height: 34px;
+      color: white;
+      border: 0;
+      border-radius: 50%;
+      background: rgba(255,255,255,.1);
+      cursor: pointer;
+      font-size: 22px;
+    }
+
+    .modal h2 {
+      margin-bottom: 18px;
+      color: var(--light-pink);
+      font-size: 22px;
+    }
+
+    .modal p {
+      margin-bottom: 22px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .group-button {
+      display: inline-block;
+      padding: 13px 25px;
+      color: #25183e;
+      text-decoration: none;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--light-pink), white);
+      font-weight: bold;
+    }
+
+    .star {
+      position: fixed;
+      z-index: 0;
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: white;
+      opacity: .7;
+      animation: twinkle 3s infinite;
+    }
+
+    .star:nth-child(1) { top: 12%; left: 17%; }
+    .star:nth-child(2) { top: 25%; right: 12%; animation-delay: .5s; }
+    .star:nth-child(3) { top: 50%; left: 8%; animation-delay: 1s; }
+    .star:nth-child(4) { top: 72%; right: 15%; animation-delay: 1.5s; }
+    .star:nth-child(5) { top: 88%; left: 20%; animation-delay: 2s; }
+
     @keyframes float {
-      0%,100% {
-        transform: translateY(0) rotate(0);
+      0%, 100% {
+        transform: translateY(0);
       }
 
       50% {
-        transform: translateY(-9px) rotate(4deg);
+        transform: translateY(-9px);
       }
     }
 
     @keyframes twinkle {
-      0%,100% {
-        opacity: .75;
+      0%, 100% {
+        opacity: .7;
       }
 
       50% {
-        opacity: .18;
-      }
-    }
-
-    @keyframes modalFadeIn {
-      from {
-        opacity: 0;
-        transform: translateY(15px) scale(.96);
-      }
-
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
+        opacity: .15;
       }
     }
 
     @media (max-width: 600px) {
-      .music-player {
-        right: 12px;
-        bottom: 12px;
-        left: 12px;
-        width: calc(100% - 24px);
-      }
-
-      .volume-control {
-        width: 64px;
-      }
-
-      .kawaii-page {
-        padding: 18px 13px 30px;
-      }
-
-      .header {
-        padding: 25px 17px 22px;
-      }
-
-      .profile-pic {
+      .profile img {
         width: 122px;
         height: 122px;
       }
 
-      .title {
-        font-size: 25px;
+      .volume {
+        width: 60px;
       }
 
-      .subtitle {
+      .music-title {
         font-size: 11px;
-      }
-
-      .link-button {
-        min-height: 61px;
-        padding: 13px 16px;
-        font-size: 13px;
-      }
-
-      .footer-note {
-        font-size: 10px;
-      }
-
-      .bg-decoration {
-        opacity: .38;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *,
-      *::before,
-      *::after {
-        animation-duration: .01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: .01ms !important;
       }
     }
   </style>
 </head>
 
 <body>
-  <main class="kawaii-page">
-    <div class="star-field" aria-hidden="true"></div>
 
-    <div class="bg-decoration decor-a" aria-hidden="true">🍥</div>
-    <div class="bg-decoration decor-b" aria-hidden="true">🌸</div>
-    <div class="bg-decoration decor-c" aria-hidden="true">⭐</div>
-    <div class="bg-decoration decor-d" aria-hidden="true">🍑</div>
-    <div class="bg-decoration decor-e" aria-hidden="true">✨</div>
+  <span class="star"></span>
+  <span class="star"></span>
+  <span class="star"></span>
+  <span class="star"></span>
+  <span class="star"></span>
 
-    <div class="kawaii-container">
-      <div class="more-games-container">
-        <button class="more-games-btn" id="open-modal" type="button">
-          <span aria-hidden="true">🎮</span>
-          MORE GAMES
-        </button>
+  <main class="page">
+
+    <div class="top-bar">
+      <button class="more-button" id="open-modal" type="button">
+        🎮 MORE GAMES
+      </button>
+    </div>
+
+    <header class="header">
+      <div class="profile">
+        <img
+          src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663962118206/UJMtYFIHhiMIYzDV.jpeg"
+          alt="Avatar CONDO GAME"
+        >
+
+        <span class="decoration one">✨</span>
+        <span class="decoration two">🌸</span>
       </div>
 
-      <header class="header">
-        <div class="profile-container">
-          <img
-            src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663962118206/UJMtYFIHhiMIYzDV.jpeg"
-            alt="Avatar CONDO GAME"
-            class="profile-pic"
-          >
+      <h1>⍣ CONDO GAME 🍥 ⍣</h1>
+      <p class="subtitle">Best condo games</p>
+    </header>
 
-          <div class="kawaii-decoration decoration-1" aria-hidden="true">✨</div>
-          <div class="kawaii-decoration decoration-2" aria-hidden="true">🌸</div>
-        </div>
+    <nav class="games">
 
-        <h1 class="title">⍣ CONDO GAME 🍥 ⍣</h1>
-        <p class="subtitle">Best condo games</p>
-      </header>
+      <a
+        class="game-button"
+        href="https://roblox.com.bz/games/80576062127494/HOT-Catgirl-Obby-Surprise-at-the-end?privateServerLinkCode=41465014070745549559792493349453"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <span class="game-icon">🍑</span>
+        <span class="game-number">1° GAME</span>
+        <span class="arrow">↗</span>
+      </a>
 
-      <nav class="links-container" aria-label="Game list">
-        <a
-          href="https://roblox.com.bz/games/80576062127494/HOT-Catgirl-Obby-Surprise-at-the-end?privateServerLinkCode=41465014070745549559792493349453"
-          class="link-button"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <span class="link-emoji" aria-hidden="true">🍑</span>
-          <span>1° GAME</span>
-        </a>
+      <a
+        class="game-button"
+        href="https://roblox.com.bz/games/14153443454/Meet-a-neko?privateServerLinkCode=41465014070745549559792493349453"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <span class="game-icon">🍑</span>
+        <span class="game-number">2° GAME</span>
+        <span class="arrow">↗</span>
+      </a>
 
-        <a
-          href="https://roblox.com.bz/games/14153443454/Meet-a-neko?privateServerLinkCode=41465014070745549559792493349453"
-          class="link-button"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <span class="link-emoji" aria-hidden="true">🍑</span>
-          <span>2° GAME</span>
-        </a>
+      <a
+        class="game-button"
+        href="https://roblox.gf/games/84818699017739/Weird-Neko-Game?privateServerLinkCode=99679578685965487521456817037303"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <span class="game-icon">🍑</span>
+        <span class="game-number">3° GAME</span>
+        <span class="arrow">↗</span>
+      </a>
 
-        <a
-          href="https://roblox.gf/games/84818699017739/Weird-Neko-Game?privateServerLinkCode=99679578685965487521456817037303"
-          class="link-button"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <span class="link-emoji" aria-hidden="true">🍑</span>
-          <span>3° GAME</span>
-        </a>
-      </nav>
+    </nav>
 
-      <p class="footer-note">
-        <strong>+3 GAMES</strong><br>
-        MORE GAMES COMING SOON
-      </p>
+    <div class="footer">
+      <strong>+3 GAMES</strong><br>
+      MORE GAMES COMING SOON
     </div>
+
   </main>
 
-  <section class="music-player" aria-label="Music player">
+  <section class="music-player">
     <button
-      class="music-toggle"
-      id="music-toggle"
+      class="play-button"
+      id="music-button"
       type="button"
       aria-label="Play music"
-      aria-pressed="false"
     >▶</button>
 
     <div class="music-info">
-      <p class="music-label">Now playing</p>
-      <p class="music-title">It's late at night and you're listening to lofi</p>
+      <div class="now-playing">NOW PLAYING</div>
+      <div class="music-title">
+        It's late at night and you're listening to lofi
+      </div>
     </div>
 
-    <label for="music-volume" class="sr-only">Volume</label>
-
     <input
-      class="volume-control"
+      class="volume"
       id="music-volume"
       type="range"
       min="0"
@@ -812,486 +505,126 @@
       aria-label="Volume"
     >
 
-    <audio id="background-music" preload="auto">
-      <source
-        src="https://files.manuscdn.com/user_upload_by_module/session_file/310519664088828430/WfeOUQIKszRVkgnm.mp3"
-        type="audio/mpeg"
-      >
-      Your browser does not support audio.
-    </audio>
+    <audio
+      id="music"
+      src="https://files.manuscdn.com/user_upload_by_module/session_file/310519664088828430/WfeOUQIKszRVkgnm.mp3"
+      preload="auto"
+      playsinline
+    ></audio>
   </section>
 
-  <div
-    class="more-games-modal"
-    id="more-games-modal"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="modal-title"
-    aria-hidden="true"
-  >
-    <div class="more-games-content">
-      <button
-        class="close-modal"
-        id="close-modal"
-        type="button"
-        aria-label="Close"
-      >×</button>
+  <div class="modal" id="modal">
+    <div class="modal-box">
 
-      <div class="modal-decoration decoration-top-left" aria-hidden="true">🌸</div>
-      <div class="modal-decoration decoration-top-right" aria-hidden="true">✨</div>
-      <div class="modal-decoration decoration-bottom-left" aria-hidden="true">⭐</div>
-      <div class="modal-decoration decoration-bottom-right" aria-hidden="true">🍥</div>
+      <button class="close" id="close-modal" type="button">
+        ×
+      </button>
 
-      <h2 class="modal-title" id="modal-title">
-        🔓 Unlock +10 Exclusive Games! 🎮
-      </h2>
+      <h2>🔓 Unlock +10 Exclusive Games! 🎮</h2>
 
-      <p class="modal-text">
+      <p>
         Join the group to unlock more exclusive games and updates.
       </p>
 
-      <a
-        href="#"
-        class="enter-group-btn"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        <span aria-hidden="true">🎯</span>
-        ENTER GROUP
+      <a class="group-button" href="#" target="_blank">
+        🎯 ENTER GROUP
       </a>
+
     </div>
   </div>
 
   <script>
-    const modal = document.getElementById("more-games-modal");
-    const openButton = document.getElementById("open-modal");
-    const closeButton = document.getElementById("close-modal");
+    const music = document.getElementById("music");
+    const musicButton = document.getElementById("music-button");
+    const volume = document.getElementById("music-volume");
 
-    function openModal() {
-      modal.classList.add("is-open");
-      modal.setAttribute("aria-hidden", "false");
-      document.body.style.overflow = "hidden";
-      closeButton.focus();
+    music.volume = 0.7;
+
+    function musicPlaying() {
+      musicButton.textContent = "❚❚";
+      musicButton.setAttribute("aria-label", "Pause music");
     }
 
-    function closeModal() {
-      modal.classList.remove("is-open");
-      modal.setAttribute("ar      left: calc(50% - 95px);
-      border-radius: 50%;
-      background: rgba(255, 122, 200, 0.22);
-      filter: blur(22px);
+    function musicPaused() {
+      musicButton.textContent = "▶";
+      musicButton.setAttribute("aria-label", "Play music");
     }
 
-    .modal-decoration {
-      position: absolute;
-      font-size: 24px;
-      animation: float 3s ease-in-out infinite;
-    }
-
-    .decoration-top-left {
-      top: 16px;
-      left: 16px;
-    }
-
-    .decoration-top-right {
-      top: 16px;
-      right: 16px;
-      animation-delay: 0.5s;
-    }
-
-    .decoration-bottom-left {
-      bottom: 15px;
-      left: 16px;
-      animation-delay: 1s;
-    }
-
-    .decoration-bottom-right {
-      right: 16px;
-      bottom: 15px;
-      animation-delay: 1.5s;
-    }
-
-    .modal-title {
-      position: relative;
-      margin-bottom: 24px;
-      color: var(--pink-light);
-      font-size: 22px;
-      line-height: 1.3;
-    }
-
-    .modal-text {
-      position: relative;
-      margin-bottom: 24px;
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 1.6;
-    }
-
-    .enter-group-btn {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      padding: 13px 25px;
-      color: #25183e;
-      text-decoration: none;
-      border-radius: 999px;
-      background: linear-gradient(135deg, var(--pink-light), #fff);
-      box-shadow: 0 10px 25px rgba(255, 122, 200, 0.2);
-      font-size: 14px;
-      font-weight: 900;
-      transition: transform 180ms ease, box-shadow 180ms ease;
-    }
-
-    .enter-group-btn:hover {
-      transform: translateY(-2px) scale(1.02);
-      box-shadow: 0 14px 30px rgba(255, 122, 200, 0.35);
-    }
-
-    .close-modal {
-      position: absolute;
-      z-index: 2;
-      top: 13px;
-      right: 13px;
-      display: grid;
-      width: 34px;
-      height: 34px;
-      place-items: center;
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      border-radius: 50%;
-      color: var(--text);
-      background: rgba(255, 255, 255, 0.08);
-      cursor: pointer;
-      font-size: 23px;
-      line-height: 1;
-      transition: background 180ms ease, transform 180ms ease;
-    }
-
-    .close-modal:hover {
-      transform: rotate(90deg);
-      background: rgba(255, 122, 200, 0.25);
-    }
-
-    .sr-only {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      margin: -1px;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      white-space: nowrap;
-      border: 0;
-    }
-
-    .music-player {
-      position: fixed;
-      right: 18px;
-      bottom: 18px;
-      left: 18px;
-      z-index: 500;
-      display: flex;
-      align-items: center;
-      gap: 13px;
-      width: min(100% - 36px, 520px);
-      margin: 0 auto;
-      padding: 11px 14px;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      border-radius: 20px;
-      background: rgba(24, 18, 53, 0.86);
-      box-shadow:
-        0 15px 40px rgba(0, 0, 0, 0.4),
-        inset 0 1px 0 rgba(255, 255, 255, 0.12);
-      backdrop-filter: blur(18px);
-    }
-
-    .music-toggle {
-      display: grid;
-      width: 42px;
-      height: 42px;
-      flex: 0 0 42px;
-      place-items: center;
-      border: 0;
-      border-radius: 50%;
-      color: #2b193e;
-      background: linear-gradient(135deg, var(--pink-light), #fff);
-      box-shadow: 0 7px 18px rgba(255, 122, 200, 0.25);
-      cursor: pointer;
-      font-size: 18px;
-      transition: transform 180ms ease, box-shadow 180ms ease;
-    }
-
-    .music-toggle:hover {
-      transform: scale(1.06);
-      box-shadow: 0 10px 24px rgba(255, 122, 200, 0.4);
-    }
-
-    .music-info {
-      min-width: 0;
-      flex: 1;
-    }
-
-    .music-label {
-      margin-bottom: 3px;
-      color: var(--pink-light);
-      font-size: 10px;
-      font-weight: 900;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-    }
-
-    .music-title {
-      overflow: hidden;
-      color: var(--text);
-      font-size: 12px;
-      font-weight: 700;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    .volume-control {
-      width: 78px;
-      accent-color: var(--pink);
-      cursor: pointer;
-    }
-
-    @keyframes float {
-      0%,
-      100% {
-        transform: translateY(0) rotate(0);
-      }
-
-      50% {
-        transform: translateY(-9px) rotate(4deg);
+    async function playFromBeginning() {
+      try {
+        music.currentTime = 0;
+        await music.play();
+        musicPlaying();
+      } catch (error) {
+        musicPaused();
       }
     }
 
-    @keyframes twinkle {
-      0%,
-      100% {
-        opacity: 0.75;
+    musicButton.addEventListener("click", async () => {
+      if (music.paused) {
+        await playFromBeginning();
+      } else {
+        music.pause();
+        musicPaused();
       }
+    });
 
-      50% {
-        opacity: 0.18;
+    volume.addEventListener("input", () => {
+      music.volume = Number(volume.value);
+    });
+
+    music.addEventListener("ended", () => {
+      musicPaused();
+    });
+
+    const modal = document.getElementById("modal");
+    const openModal = document.getElementById("open-modal");
+    const closeModal = document.getElementById("close-modal");
+
+    openModal.addEventListener("click", () => {
+      modal.classList.add("open");
+    });
+
+    closeModal.addEventListener("click", () => {
+      modal.classList.remove("open");
+    });
+
+    modal.addEventListener("click", (event) => {
+      if (event.target === modal) {
+        modal.classList.remove("open");
       }
-    }
+    });
 
-    @keyframes modalFadeIn {
-      from {
-        opacity: 0;
-        transform: translateY(15px) scale(0.96);
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        modal.classList.remove("open");
       }
+    });
 
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
+    /* Bloqueios contra cópia casual */
+    document.addEventListener("contextmenu", (event) => {
+      event.preventDefault();
+    });
+
+    document.addEventListener("dragstart", (event) => {
+      event.preventDefault();
+    });
+
+    document.addEventListener("keydown", (event) => {
+      const key = event.key.toLowerCase();
+
+      const blocked =
+        key === "f12" ||
+        (event.ctrlKey && ["u", "s", "c", "a", "p"].includes(key)) ||
+        (event.ctrlKey && event.shiftKey && ["i", "j", "c"].includes(key)) ||
+        (event.metaKey && ["u", "s", "c", "a", "p"].includes(key));
+
+      if (blocked) {
+        event.preventDefault();
       }
-    }
+    });
+  </script>
 
-    @media (max-width: 600px) {
-      .music-player {
-        right: 12px;
-        bottom: 12px;
-        left: 12px;
-        width: calc(100% - 24px);
-      }
+</body>
+</html>
 
-      .volume-control {
-        width: 64px;
-      }
-
-      .kawaii-page {
-        padding: 18px 13px 30px;
-      }
-
-      .header {
-        padding: 25px 17px 22px;
-      }
-
-      .profile-pic {
-        width: 122px;
-        height: 122px;
-      }
-
-      .title {
-        font-size: 25px;
-      }
-
-      .subtitle {
-        font-size: 11px;
-      }
-
-      .link-button {
-        min-height: 61px;
-        padding: 13px 16px;
-        font-size: 13px;
-      }
-
-      .footer-note {
-        font-size: 10px;
-      }
-
-      .bg-decoration {
-        opacity: 0.38;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *,
-      *::before,
-      *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-      }
-    }
-  </style>
-</head>
-
-<body>
-  <main class="kawaii-page">
-    <div class="star-field" aria-hidden="true"></div>
-
-    <div class="bg-decoration decor-a" aria-hidden="true">🍥</div>
-    <div class="bg-decoration decor-b" aria-hidden="true">🌸</div>
-    <div class="bg-decoration decor-c" aria-hidden="true">⭐</div>
-    <div class="bg-decoration decor-d" aria-hidden="true">🍑</div>
-    <div class="bg-decoration decor-e" aria-hidden="true">✨</div>
-
-    <div class="kawaii-container">
-      <div class="more-games-container">
-        <button class="more-games-btn" id="open-modal" type="button">
-          <span aria-hidden="true">🎮</span>
-          MORE GAMES
-        </button>
-      </div>
-
-      <header class="header">
-        <div class="profile-container">
-          <img
-            src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663962118206/UJMtYFIHhiMIYzDV.jpeg"
-            alt="Avatar CONDO GAME"
-            class="profile-pic"
-          >
-
-          <div class="kawaii-decoration decoration-1" aria-hidden="true">✨</div>
-          <div class="kawaii-decoration decoration-2" aria-hidden="true">🌸</div>
-        </div>
-
-        <h1 class="title">⍣ CONDO GAME 🍥 ⍣</h1>
-        <p class="subtitle">Best condo games</p>
-      </header>
-
-      <nav class="links-container" aria-label="Game list">
-        <a
-          href="https://roblox.com.bz/games/80576062127494/HOT-Catgirl-Obby-Surprise-at-the-end?privateServerLinkCode=41465014070745549559792493349453"
-          class="link-button"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <span class="link-emoji" aria-hidden="true">🍑</span>
-          <span>1° GAME</span>
-        </a>
-
-        <a
-          href="https://roblox.com.bz/games/14153443454/Meet-a-neko?privateServerLinkCode=41465014070745549559792493349453"
-          class="link-button"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <span class="link-emoji" aria-hidden="true">🍑</span>
-          <span>2° GAME</span>
-        </a>
-
-        <a
-          href="https://roblox.gf/games/84818699017739/Weird-Neko-Game?privateServerLinkCode=99679578685965487521456817037303"
-          class="link-button"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <span class="link-emoji" aria-hidden="true">🍑</span>
-          <span>3° GAME</span>
-        </a>
-      </nav>
-
-      <p class="footer-note">
-        <strong>+3 GAMES</strong><br>
-        MORE GAMES COMING SOON
-      </p>
-    </div>
-  </main>
-
-  <section class="music-player" aria-label="Music player">
-    <button
-      class="music-toggle"
-      id="music-toggle"
-      type="button"
-      aria-label="Play music"
-      aria-pressed="false"
-    >▶</button>
-
-    <div class="music-info">
-      <p class="music-label">Now playing</p>
-      <p class="music-title">It's late at night and you're listening to lofi</p>
-    </div>
-
-    <label for="music-volume" class="sr-only">Volume</label>
-
-    <input
-      class="volume-control"
-      id="music-volume"
-      type="range"
-      min="0"
-      max="1"
-      step="0.01"
-      value="0.7"
-      aria-label="Volume"
-    >
-
-    <audio id="background-music" preload="metadata">
-      <source
-        src="https://files.manuscdn.com/user_upload_by_module/session_file/310519664088828430/WfeOUQIKszRVkgnm.mp3"
-        type="audio/mpeg"
-      >
-      Your browser does not support audio.
-    </audio>
-  </section>
-
-  <div
-    class="more-games-modal"
-    id="more-games-modal"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="modal-title"
-    aria-hidden="true"
-  >
-    <div class="more-games-content">
-      <button
-        class="close-modal"
-        id="close-modal"
-        type="button"
-        aria-label="Close"
-      >×</button>
-
-      <div class="modal-decoration decoration-top-left" aria-hidden="true">🌸</div>
-      <div class="modal-decoration decoration-top-right" aria-hidden="true">✨</div>
-      <div class="modal-decoration decoration-bottom-left" aria-hidden="true">⭐</div>
-      <div class="modal-decoration decoration-bottom-right" aria-hidden="true">🍥</div>
-
-      <h2 class="modal-title" id="modal-title">
-        🔓 Unlock +10 Exclusive Games! 🎮
-      </h2>
-
-      <p class="modal-text">
-        Join the group to unlock more exclusive games and updates.
-      </p>
-
-      <a
-        href="#"
-        class="enter-group-btn"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        <span aria-hidden="true">🎯</span>
-  
