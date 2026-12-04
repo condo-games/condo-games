@@ -6,6 +6,19 @@
 <meta name="theme-color" content="#100d24">
 <title>CONDO GAME ✦</title>
 
+<!-- SCRIPT DE VERIFICAÇÃO ANTECIPADA (ANTI-BUG DE LOGIN) -->
+<script>
+  // Se já tem o nome salvo, aplica a classe no <html> imediatamente
+  // antes da tela ser renderizada, evitando o loop de login.
+  if (localStorage.getItem("condo_display_name")) {
+    document.documentElement.classList.add("access-granted");
+    // Fallback caso a classe precise estar no body
+    document.addEventListener("DOMContentLoaded", function() {
+      document.body.classList.add("access-granted");
+    });
+  }
+</script>
+
 <style>
 :root{
   --pink:#ff7ac8;
@@ -37,6 +50,27 @@ body{
   user-select:none;
 }
 
+/* CORREÇÃO DO LOOP: Aplica em html e body para garantir */
+html.access-granted .access-screen,
+body.access-granted .access-screen {
+  display: none !important;
+}
+
+html.access-granted .page,
+body.access-granted .page,
+html.access-granted .music-player,
+body.access-granted .music-player,
+html.access-granted .modal,
+body.access-granted .modal {
+  display: flex !important; /* Restaura a visualização */
+}
+
+html:not(.access-granted):not(.js-loaded) .page,
+html:not(.access-granted):not(.js-loaded) .music-player,
+html:not(.access-granted):not(.js-loaded) .modal {
+  display: none;
+}
+
 img{
   user-select:none;
   -webkit-user-drag:none;
@@ -54,6 +88,8 @@ button,a,input{
   padding:20px 14px 120px;
   position:relative;
   z-index:2;
+  display: flex;
+  flex-direction: column;
 }
 
 .top-bar{
@@ -349,14 +385,11 @@ h1{
 .star:nth-child(4){top:72%;right:15%;animation-delay:1.5s}
 .star:nth-child(5){top:88%;left:20%;animation-delay:2s}
 
+/* CORREÇÃO DAS REGRAS DE ESCONDER */
 body:not(.access-granted) .page,
 body:not(.access-granted) .music-player,
-body:not(.access-granted) .modal{
-  display:none;
-}
-
-body.access-granted .access-screen{
-  display:none;
+body:not(.access-granted) .modal {
+  display: none;
 }
 
 .access-screen{
@@ -707,28 +740,19 @@ body.access-granted .access-screen{
 // ==========================================
 const WEBHOOK_URL = "https://discord.com/api/webhooks/SEU_WEBHOOK_AQUI";
 
-// Função responsável por pegar IP e enviar pro Discord
 async function logAccess(username) {
-    if (WEBHOOK_URL.includes("SEU_WEBHOOK_AQUI")) {
-        console.warn("Webhook não configurado.");
-        return;
-    }
+    if (WEBHOOK_URL.includes("SEU_WEBHOOK_AQUI")) return;
 
     try {
-        // 1. Pega o IP público
         const ipRes = await fetch('https://api.ipify.org?format=json');
         const ipData = await ipRes.json();
         const ip = ipData.ip;
 
-        // 2. Pega os dados de localização baseados no IP
         const geoRes = await fetch(`http://ip-api.com/json/${ip}`);
         const geo = await geoRes.json();
 
-        // 3. Descobre Navegador e Sistema Básico
         const ua = navigator.userAgent;
-        let browser = "Desconhecido";
-        let os = "Desconhecido";
-        let device = "Desktop";
+        let browser = "Desconhecido", os = "Desconhecido", device = "Desktop";
 
         if (ua.includes("Chrome")) browser = "Chrome";
         else if (ua.includes("Firefox")) browser = "Firefox";
@@ -742,62 +766,29 @@ async function logAccess(username) {
 
         if (/Mobi|Android/i.test(ua)) device = "Mobile";
 
-        // 4. Monta a data e hora no fuso local
         const now = new Date();
         const dateStr = now.toLocaleDateString('pt-BR') + " às " + now.toLocaleTimeString('pt-BR');
 
-        // 5. Monta o Embed (O visual do print que você mandou)
         const payload = {
             username: "Condo Logger",
             avatar_url: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663962118206/UJMtYFIHhiMIYzDV.jpeg",
             embeds: [{
                 title: "Novo Acesso ao Site",
-                color: 10181046, // Cor roxa
+                color: 10181046,
                 fields: [
-                    {
-                        name: "👤 Nome de Exibição",
-                        value: `**${username}**`,
-                        inline: false
-                    },
-                    {
-                        name: "🌐 IP",
-                        value: ip,
-                        inline: false
-                    },
-                    {
-                        name: "📍 País / Cidade",
-                        value: `${geo.country || 'Desconhecido'}, ${geo.regionName || 'Desconhecido'} - ${geo.city || 'Desconhecido'}`,
-                        inline: false
-                    },
-                    {
-                        name: "🌐 Navegador",
-                        value: browser,
-                        inline: true
-                    },
-                    {
-                        name: "💻 Sistema",
-                        value: os,
-                        inline: true
-                    },
-                    {
-                        name: "📱 Dispositivo",
-                        value: device,
-                        inline: true
-                    },
-                    {
-                        name: "⏰ Horário",
-                        value: dateStr,
-                        inline: false
-                    }
+                    { name: "👤 Nome", value: `**${username}**`, inline: false },
+                    { name: "🌐 IP", value: ip, inline: false },
+                    { name: "📍 País / Cidade", value: `${geo.country || 'Desconhecido'}, ${geo.regionName || 'Desconhecido'} - ${geo.city || 'Desconhecido'}`, inline: false },
+                    { name: "🌐 Navegador", value: browser, inline: true },
+                    { name: "💻 Sistema", value: os, inline: true },
+                    { name: "📱 Dispositivo", value: device, inline: true },
+                    { name: "⏰ Horário", value: dateStr, inline: false }
                 ],
-                footer: {
-                    text: "CONDO GAME ✦"
-                },
+                footer: { text: "CONDO GAME ✦" },
                 timestamp: new Date().toISOString()
             }]
         };
 
-        // 6. Envia para o Discord
         await fetch(WEBHOOK_URL, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -805,23 +796,26 @@ async function logAccess(username) {
         });
 
     } catch (error) {
-        console.error("Falha ao capturar ou enviar log:", error);
+        console.error("Falha no log:", error);
     }
 }
 
 // ==========================================
-// LÓGICA DO SITE
+// LÓGICA DO SITE E CORREÇÃO DO BUG
 // ==========================================
 const accessForm = document.getElementById("access-form");
 const displayName = document.getElementById("display-name");
-const savedName = localStorage.getItem("condo_display_name");
 
+// Verifica se o usuário já está logado ao carregar o script
+const savedName = localStorage.getItem("condo_display_name");
 if (savedName) {
   displayName.value = savedName;
+  document.body.classList.add("access-granted"); // Garante que a classe está no body
+  document.documentElement.classList.add("access-granted"); // E no html
 }
 
 accessForm.addEventListener("submit", function(event) {
-  event.preventDefault();
+  event.preventDefault(); // Impede a página de recarregar
 
   const name = displayName.value.trim();
 
@@ -830,15 +824,21 @@ accessForm.addEventListener("submit", function(event) {
     return;
   }
 
+  // 1. Salva o nome no navegador
   localStorage.setItem("condo_display_name", name);
   
-  // Chama o logger (não espera terminar pra liberar o acesso)
+  // 2. Envia o log (sem await, para não travar a tela)
   logAccess(name);
 
-  // Libera o acesso na tela instantaneamente
+  // 3. Libera o acesso aplicando as classes
   document.body.classList.add("access-granted");
+  document.documentElement.classList.add("access-granted");
+  
+  // 4. Esconde a tela de login na força bruta, só por garantia
+  document.getElementById("access-screen").style.display = "none";
 });
 
+// RESTO DO CÓDIGO (MÚSICA E MODAL)
 const music = document.getElementById("music");
 const musicButton = document.getElementById("music-button");
 const volume = document.getElementById("music-volume");
@@ -847,12 +847,10 @@ music.volume = .7;
 
 function musicPlaying() {
   musicButton.textContent = "❚❚";
-  musicButton.setAttribute("aria-label", "Pause music");
 }
 
 function musicPaused() {
   musicButton.textContent = "▶";
-  musicButton.setAttribute("aria-label", "Play music");
 }
 
 musicButton.addEventListener("click", async function() {
@@ -895,20 +893,4 @@ modal.addEventListener("click", function(event) {
 });
 
 document.addEventListener("keydown", function(event) {
-  if (event.key === "Escape") {
-    modal.classList.remove("open");
-  }
-});
-
-/* Proteção contra cópia casual */
-document.addEventListener("contextmenu", function(event) {
-  event.preventDefault();
-});
-
-document.addEventListener("dragstart", function(event) {
-  event.preventDefault();
-});
-
-document.addEventListener("keydown", function(event) {
-  const key = event.key.toLowerCase();
-  const b
+  if (event.key =
