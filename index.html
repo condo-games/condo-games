@@ -3,15 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#100d24">
   <title>CONDO GAME ✦</title>
 
   <style>
     :root {
-      --pink: #ff7ac8;
-      --light-pink: #ffc2e8;
-      --purple: #9a7cff;
-      --text: #fff9ff;
+      --pink: #ff35b8;
+      --purple: #8d4dff;
+      --dark: #090719;
+      --text: #fff;
       --muted: #c9b9dc;
     }
 
@@ -21,45 +20,30 @@
       padding: 0;
     }
 
-    html,
-    body {
-      min-height: 100%;
-    }
-
     body {
       min-height: 100vh;
       overflow-x: hidden;
       color: var(--text);
       background:
-        radial-gradient(circle at 10% 5%, rgba(255, 122, 200, .25), transparent 30rem),
-        radial-gradient(circle at 90% 80%, rgba(154, 124, 255, .25), transparent 30rem),
-        linear-gradient(135deg, #100d24, #171332, #0d0b1e);
+        radial-gradient(circle at 10% 10%, #6428a855, transparent 30%),
+        radial-gradient(circle at 90% 85%, #ff168055, transparent 30%),
+        linear-gradient(135deg, #090719, #17102f, #090719);
       font-family: Arial, sans-serif;
-      user-select: none;
     }
 
     button,
-    a,
-    input {
-      -webkit-tap-highlight-color: transparent;
+    input,
+    a {
+      font-family: inherit;
     }
 
-    img {
-      max-width: 100%;
-      user-select: none;
-      -webkit-user-drag: none;
-      pointer-events: none;
-    }
-
-    /* Esconde a página até o usuário entrar */
-    body:not(.access-granted) .page,
-    body:not(.access-granted) .music-player,
-    body:not(.access-granted) .modal {
+    /* Bloqueia o conteúdo até o usuário digitar um nome */
+    body:not(.access-granted) .site,
+    body:not(.access-granted) .music-player {
       display: none;
     }
 
-    /* CORREÇÃO PRINCIPAL:
-       depois do clique, a tela roxa desaparece */
+    /* CORREÇÃO: esconde a tela roxa depois do acesso */
     body.access-granted .access-screen {
       display: none;
     }
@@ -70,46 +54,37 @@
       z-index: 9999;
       display: grid;
       place-items: center;
+      padding: 20px;
       overflow: hidden;
-      padding: 22px;
       background:
-        radial-gradient(circle at 15% 20%, rgba(173, 91, 255, .3), transparent 25rem),
-        radial-gradient(circle at 88% 78%, rgba(255, 75, 186, .25), transparent 24rem),
-        #080916;
+        radial-gradient(circle at 15% 15%, #842cff66, transparent 35%),
+        radial-gradient(circle at 90% 85%, #ff269966, transparent 35%),
+        #090719;
     }
 
     .access-screen::before,
     .access-screen::after {
       content: "";
       position: absolute;
-      width: 330px;
-      height: 330px;
+      width: 280px;
+      height: 280px;
       border-radius: 50%;
-      filter: blur(55px);
-      opacity: .45;
-      animation: orb 8s ease-in-out infinite alternate;
+      filter: blur(65px);
+      opacity: .5;
+      animation: moveOrb 8s infinite alternate ease-in-out;
     }
 
     .access-screen::before {
-      top: -130px;
-      left: -110px;
-      background: #963dff;
+      top: -100px;
+      left: -80px;
+      background: #812dff;
     }
 
     .access-screen::after {
-      right: -120px;
-      bottom: -130px;
-      background: #e72b99;
+      right: -90px;
+      bottom: -100px;
+      background: #ff269e;
       animation-delay: -3s;
-    }
-
-    .particles {
-      position: absolute;
-      inset: 0;
-      opacity: .35;
-      background-image: radial-gradient white 1px, transparent 1px);
-      background-size: 46px 46px;
-      animation: particles 18s linear infinite;
     }
 
     .access-card {
@@ -118,45 +93,39 @@
       width: min(100%, 430px);
       padding: 38px 28px 30px;
       text-align: center;
-      border: 1px solid rgba(255, 170, 239, .3);
-      border-radius: 32px;
-      background: linear-gradient(145deg, rgba(52, 19, 76, .94), rgba(25, 12, 49, .96));
+      border: 1px solid #ff9ce955;
+      border-radius: 30px;
+      background: linear-gradient(145deg, #38154fcc, #180c32f5);
       box-shadow:
-        0 28px 90px rgba(0, 0, 0, .55),
-        0 0 55px rgba(182, 55, 255, .2);
-      backdrop-filter: blur(22px);
+        0 25px 80px #00000099,
+        0 0 40px #bb32ff33;
+      backdrop-filter: blur(20px);
       animation: cardIn .7s ease;
     }
 
-    .access-logo {
+    .logo {
       display: grid;
-      width: 82px;
-      height: 82px;
+      width: 80px;
+      height: 80px;
       margin: 0 auto 22px;
       place-items: center;
-      border: 1px solid rgba(255, 255, 255, .25);
-      border-radius: 25px;
-      background: linear-gradient(145deg, #bc42f4, #e92c8e);
-      box-shadow:
-        0 0 35px rgba(226, 54, 209, .5),
-        inset 0 1px rgba(255, 255, 255, .3);
+      border-radius: 24px;
+      background: linear-gradient(145deg, #b834f2, #f02a95);
+      box-shadow: 0 0 35px #e22cd488;
       font-size: 38px;
-      animation: logoFloat 4s ease-in-out infinite;
+      animation: float 4s infinite ease-in-out;
     }
 
     .access-card h1 {
-      margin-bottom: 13px;
+      margin-bottom: 12px;
       color: white;
       font-size: clamp(25px, 7vw, 34px);
-      letter-spacing: -.04em;
     }
 
     .access-card p {
-      margin: 0 auto 26px;
-      max-width: 330px;
-      color: #c6b5d4;
-      font-size: 15px;
-      line-height: 1.6;
+      margin-bottom: 24px;
+      color: var(--muted);
+      line-height: 1.5;
     }
 
     .access-form {
@@ -166,35 +135,36 @@
 
     .access-input {
       width: 100%;
-      padding: 17px 18px;
+      padding: 17px;
       color: white;
-      border: 1px solid rgba(255, 154, 232, .35);
-      border-radius: 16px;
+      border: 1px solid #ff8cde55;
+      border-radius: 15px;
       outline: none;
-      background: rgba(18, 8, 36, .6);
-      font: 600 15px Arial, sans-serif;
+      background: #100721aa;
+      font-size: 15px;
     }
 
     .access-input::placeholder {
-      color: #9f8aaa;
+      color: #a693b7;
     }
 
     .access-input:focus {
-      border-color: #ed6bd0;
-      box-shadow: 0 0 0 4px rgba(237, 107, 208, .14);
+      border-color: #ff71d0;
+      box-shadow: 0 0 0 4px #ff71d022;
     }
 
     .access-button {
-      padding: 17px 20px;
+      padding: 17px;
       color: white;
-      border: 1px solid rgba(255, 255, 255, .3);
-      border-radius: 16px;
-      background: linear-gradient(100deg, #b92ee6, #e62c94, #a64eff);
+      border: 1px solid #ffffff55;
+      border-radius: 15px;
+      background: linear-gradient(100deg, #a629e8, #ec278f, #8446ff);
       background-size: 200% 100%;
-      box-shadow: 0 12px 28px rgba(219, 37, 190, .35);
+      box-shadow: 0 12px 28px #d925be55;
       cursor: pointer;
-      font: 800 16px Arial, sans-serif;
-      transition: .2s ease;
+      font-size: 16px;
+      font-weight: bold;
+      transition: .2s;
     }
 
     .access-button:hover {
@@ -202,22 +172,20 @@
       background-position: 100% 0;
     }
 
-    .access-note {
-      margin: 19px 0 0 !important;
-      color: #907e9f !important;
-      font-size: 11px !important;
+    .notice {
+      margin: 18px 0 0 !important;
+      color: #9583a5 !important;
+      font-size: 11px;
     }
 
-    .page {
-      position: relative;
-      z-index: 2;
+    .site {
       width: min(100%, 520px);
       min-height: 100vh;
       margin: auto;
       padding: 20px 14px 120px;
     }
 
-    .top-bar {
+    .top {
       display: flex;
       justify-content: flex-end;
       margin-bottom: 20px;
@@ -226,77 +194,39 @@
     .more-button {
       padding: 12px 18px;
       color: white;
-      border: 1px solid rgba(255, 255, 255, .25);
+      border: 1px solid #ffffff44;
       border-radius: 999px;
-      background: rgba(255, 255, 255, .1);
+      background: #ffffff12;
       cursor: pointer;
       font-size: 12px;
       font-weight: bold;
-      letter-spacing: 1px;
     }
 
-    .header {
+    .profile-box {
       padding: 28px 18px 25px;
       text-align: center;
-      border: 1px solid rgba(255, 255, 255, .16);
-      border-radius: 30px;
-      background: rgba(255, 255, 255, .08);
-      box-shadow:
-        0 25px 65px rgba(0, 0, 0, .35),
-        inset 0 1px rgba(255, 255, 255, .15);
+      border: 1px solid #ffffff22;
+      border-radius: 28px;
+      background: #ffffff12;
+      box-shadow: 0 25px 65px #00000055;
       backdrop-filter: blur(18px);
     }
 
-    .profile {
-      position: relative;
-      display: inline-block;
-      margin-bottom: 18px;
-    }
-
-    .profile::before {
-      content: "";
-      position: absolute;
-      inset: -9px;
-      border: 1px solid rgba(255, 194, 232, .5);
-      border-radius: 28px;
-      transform: rotate(5deg);
-    }
-
-    .profile img {
-      position: relative;
+    .avatar {
       width: 142px;
       height: 142px;
       object-fit: cover;
-      border: 4px solid var(--light-pink);
+      margin-bottom: 16px;
+      border: 4px solid #ffc2e8;
       border-radius: 24px;
-      box-shadow:
-        0 0 0 6px rgba(255, 122, 200, .14),
-        0 15px 35px rgba(0, 0, 0, .35);
+      box-shadow: 0 0 25px #ff55bb66;
     }
 
-    .decoration {
-      position: absolute;
-      z-index: 2;
-      font-size: 26px;
-      animation: float 3s ease-in-out infinite;
-    }
-
-    .decoration.one {
-      top: -22px;
-      right: -18px;
-    }
-
-    .decoration.two {
-      bottom: -18px;
-      left: -22px;
-      animation-delay: .8s;
-    }
-
-    h1 {
-      color: var(--light-pink);
-      font-size: clamp(25px, 7vw, 35px);
+    .profile-box h2 {
+      color: #ffc2e8;
+      font-size: 30px;
       letter-spacing: 2px;
-      text-shadow: 0 0 25px rgba(255, 122, 200, .6);
+      text-shadow: 0 0 20px #ff55bb99;
     }
 
     .subtitle {
@@ -313,7 +243,7 @@
       margin-top: 18px;
     }
 
-    .game-button {
+    .game {
       display: flex;
       align-items: center;
       gap: 14px;
@@ -321,23 +251,17 @@
       padding: 15px 20px;
       color: white;
       text-decoration: none;
-      border: 1px solid rgba(255, 255, 255, .18);
-      border-radius: 19px;
-      background: linear-gradient(
-        110deg,
-        rgba(255, 122, 200, .28),
-        rgba(125, 98, 224, .25)
-      );
-      box-shadow:
-        0 12px 25px rgba(0, 0, 0, .25),
-        inset 0 1px rgba(255, 255, 255, .15);
+      border: 1px solid #ffffff2d;
+      border-radius: 18px;
+      background: linear-gradient(110deg, #ff7ac844, #7d62e044);
+      box-shadow: 0 12px 25px #00000044;
       font-weight: bold;
-      transition: .2s ease;
+      transition: .2s;
     }
 
-    .game-button:hover {
+    .game:hover {
       transform: translateY(-3px);
-      border-color: var(--light-pink);
+      border-color: #ffc2e8;
     }
 
     .game-icon {
@@ -346,17 +270,17 @@
       height: 38px;
       place-items: center;
       border-radius: 13px;
-      background: rgba(255, 255, 255, .14);
+      background: #ffffff22;
       font-size: 20px;
     }
 
-    .game-number {
+    .game-name {
       flex: 1;
       letter-spacing: 1px;
     }
 
     .arrow {
-      color: var(--light-pink);
+      color: #ffc2e8;
       font-size: 24px;
     }
 
@@ -365,9 +289,9 @@
       padding: 18px;
       color: var(--muted);
       text-align: center;
-      border: 1px solid rgba(255, 255, 255, .14);
+      border: 1px solid #ffffff22;
       border-radius: 18px;
-      background: rgba(255, 255, 255, .06);
+      background: #ffffff0d;
       font-size: 11px;
       font-weight: bold;
       letter-spacing: 2px;
@@ -375,7 +299,7 @@
     }
 
     .footer strong {
-      color: var(--light-pink);
+      color: #ffc2e8;
     }
 
     .music-player {
@@ -390,12 +314,10 @@
       width: min(calc(100% - 28px), 520px);
       margin: auto;
       padding: 12px 14px;
-      border: 1px solid rgba(255, 255, 255, .2);
+      border: 1px solid #ffffff33;
       border-radius: 21px;
-      background: rgba(24, 18, 53, .94);
-      box-shadow:
-        0 16px 40px rgba(0, 0, 0, .5),
-        inset 0 1px rgba(255, 255, 255, .13);
+      background: #181235f2;
+      box-shadow: 0 16px 40px #00000088;
       backdrop-filter: blur(20px);
     }
 
@@ -408,7 +330,7 @@
       color: #2b193e;
       border: 0;
       border-radius: 50%;
-      background: linear-gradient(135deg, var(--light-pink), white);
+      background: linear-gradient(135deg, #ffc2e8, white);
       cursor: pointer;
       font-size: 18px;
       font-weight: bold;
@@ -421,7 +343,7 @@
 
     .now-playing {
       margin-bottom: 4px;
-      color: var(--light-pink);
+      color: #ffc2e8;
       font-size: 10px;
       font-weight: bold;
       letter-spacing: 2px;
@@ -446,15 +368,13 @@
       position: fixed;
       inset: 0;
       z-index: 100;
-      align-items: center;
-      justify-content: center;
+      place-items: center;
       padding: 20px;
-      background: rgba(5, 3, 16, .8);
-      backdrop-filter: blur(9px);
+      background: #050310cc;
     }
 
     .modal.open {
-      display: flex;
+      display: grid;
     }
 
     .modal-box {
@@ -462,10 +382,9 @@
       width: min(100%, 400px);
       padding: 34px 25px;
       text-align: center;
-      border: 1px solid rgba(255, 255, 255, .25);
-      border-radius: 28px;
+      border-radius: 25px;
       background: linear-gradient(145deg, #342461, #1e173d);
-      box-shadow: 0 25px 80px rgba(0, 0, 0, .6);
+      box-shadow: 0 25px 80px #00000099;
     }
 
     .close {
@@ -477,18 +396,18 @@
       color: white;
       border: 0;
       border-radius: 50%;
-      background: rgba(255, 255, 255, .1);
+      background: #ffffff1a;
       cursor: pointer;
       font-size: 22px;
     }
 
-    .modal h2 {
+    .modal-box h2 {
       margin-bottom: 18px;
-      color: var(--light-pink);
-      font-size: 22px;
+      color: #ffc2e8;
+      font-size: 21px;
     }
 
-    .modal p {
+    .modal-box p {
       margin-bottom: 22px;
       color: var(--muted);
       line-height: 1.5;
@@ -498,89 +417,19 @@
       display: inline-block;
       padding: 13px 25px;
       color: #25183e;
-      text-decoration: none;
       border-radius: 999px;
-      background: linear-gradient(135deg, var(--light-pink), white);
+      background: linear-gradient(135deg, #ffc2e8, white);
+      text-decoration: none;
       font-weight: bold;
     }
 
-    .star {
-      position: fixed;
-      z-index: 0;
-      width: 3px;
-      height: 3px;
-      border-radius: 50%;
-      background: white;
-      opacity: .7;
-      animation: twinkle 3s infinite;
-    }
-
-    .star:nth-child(1) {
-      top: 12%;
-      left: 17%;
-    }
-
-    .star:nth-child(2) {
-      top: 25%;
-      right: 12%;
-      animation-delay: .5s;
-    }
-
-    .star:nth-child(3) {
-      top: 50%;
-      left: 8%;
-      animation-delay: 1s;
-    }
-
-    .star:nth-child(4) {
-      top: 72%;
-      right: 15%;
-      animation-delay: 1.5s;
-    }
-
-    .star:nth-child(5) {
-      top: 88%;
-      left: 20%;
-      animation-delay: 2s;
-    }
-
-    @keyframes float {
-      0%, 100% {
-        transform: translateY(0);
-      }
-
-      50% {
-        transform: translateY(-9px);
-      }
-    }
-
-    @keyframes twinkle {
-      0%, 100% {
-        opacity: .7;
-      }
-
-      50% {
-        opacity: .15;
-      }
-    }
-
-    @keyframes orb {
+    @keyframes moveOrb {
       from {
         transform: translate(0, 0) scale(1);
       }
 
       to {
-        transform: translate(50px, 35px) scale(1.18);
-      }
-    }
-
-    @keyframes particles {
-      from {
-        transform: translate(0, 0);
-      }
-
-      to {
-        transform: translate(46px, 46px);
+        transform: translate(50px, 35px) scale(1.2);
       }
     }
 
@@ -596,18 +445,18 @@
       }
     }
 
-    @keyframes logoFloat {
+    @keyframes float {
       0%, 100% {
-        transform: translateY(0) rotate(0);
+        transform: translateY(0);
       }
 
       50% {
-        transform: translateY(-7px) rotate(3deg);
+        transform: translateY(-8px);
       }
     }
 
     @media (max-width: 600px) {
-      .profile img {
+      .avatar {
         width: 122px;
         height: 122px;
       }
@@ -615,27 +464,15 @@
       .volume {
         width: 60px;
       }
-
-      .music-title {
-        font-size: 11px;
-      }
     }
   </style>
 </head>
 
 <body>
 
-  <span class="star"></span>
-  <span class="star"></span>
-  <span class="star"></span>
-  <span class="star"></span>
-  <span class="star"></span>
-
-  <section class="access-screen" id="access-screen">
-    <div class="particles"></div>
-
+  <section class="access-screen">
     <div class="access-card">
-      <div class="access-logo">✦</div>
+      <div class="logo">✦</div>
 
       <h1>Welcome to Condo Games</h1>
 
@@ -643,10 +480,10 @@
         Enter a display name to access the games.
       </p>
 
-      <form class="access-form" id="access-form">
+      <form id="access-form" class="access-form">
         <input
-          class="access-input"
           id="display-name"
+          class="access-input"
           type="text"
           maxlength="24"
           placeholder="Your display name"
@@ -659,67 +496,63 @@
         </button>
       </form>
 
-      <p class="access-note">
+      <p class="notice">
         Your name stays on this device and is not sent anywhere.
       </p>
     </div>
   </section>
 
-  <main class="page">
+  <main class="site">
 
-    <div class="top-bar">
-      <button class="more-button" id="open-modal" type="button">
+    <div class="top">
+      <button id="open-modal" class="more-button" type="button">
         🎮 MORE GAMES
       </button>
     </div>
 
-    <header class="header">
-      <div class="profile">
-        <img
-          src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663962118206/UJMtYFIHhiMIYzDV.jpeg"
-          alt="Avatar CONDO GAME"
-        >
+    <header class="profile-box">
+      <img
+        class="avatar"
+        src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663962118206/UJMtYFIHhiMIYzDV.jpeg"
+        alt="Avatar CONDO GAME"
+      >
 
-        <span class="decoration one">✨</span>
-        <span class="decoration two">🌸</span>
-      </div>
-
-      <h1>⍣ CONDO GAME 🍥 ⍣</h1>
+      <h2>⍣ CONDO GAME 🍥 ⍣</h2>
       <p class="subtitle">Best condo games</p>
     </header>
 
     <nav class="games">
 
       <a
-        class="game-button"
+        class="game"
         href="https://www.roblox.com/games/139745773615455/Untitled-Cons-Game-UPD?privateServerLinkCode=17995413515105113787145738254759"
         target="_blank"
         rel="noopener noreferrer"
       >
         <span class="game-icon">🍑</span>
-        <span class="game-number">1° GAME</span>
+        <span class="game-name">1° GAME</span>
         <span class="arrow">↗</span>
       </a>
 
       <a
-        class="game-button"
+        class="game"
         href="https://www.roblox.com/games/139410450104051/Chat-with-AI-Emiko?privateServerLinkCode=17995413515105113787145738254759"
         target="_blank"
         rel="noopener noreferrer"
       >
         <span class="game-icon">🍑</span>
-        <span class="game-number">2° GAME</span>
+        <span class="game-name">2° GAME</span>
         <span class="arrow">↗</span>
       </a>
 
       <a
-        class="game-button"
+        class="game"
         href="https://www.roblox.com/games/110351569067280/DO-NOT-JOIN?privateServerLinkCode=17995413515105113787145738254759"
         target="_blank"
         rel="noopener noreferrer"
       >
         <span class="game-icon">🍑</span>
-        <span class="game-number">3° GAME</span>
+        <span class="game-name">3° GAME</span>
         <span class="arrow">↗</span>
       </a>
 
@@ -735,8 +568,8 @@
   <section class="music-player">
 
     <button
-      class="play-button"
       id="music-button"
+      class="play-button"
       type="button"
       aria-label="Play music"
     >
@@ -745,15 +578,14 @@
 
     <div class="music-info">
       <div class="now-playing">NOW PLAYING</div>
-
       <div class="music-title">
         It's late at night and you're listening to lofi
       </div>
     </div>
 
     <input
-      class="volume"
       id="music-volume"
+      class="volume"
       type="range"
       min="0"
       max="1"
@@ -771,17 +603,17 @@
 
   </section>
 
-  <div class="modal" id="modal">
+  <div id="modal" class="modal">
     <div class="modal-box">
 
-      <button class="close" id="close-modal" type="button">
+      <button id="close-modal" class="close" type="button">
         ×
       </button>
 
-      <h2>🔓 Unlock +10 Exclusive Games! 🎮</h2>
+      <h2>🔓 Unlock More Games</h2>
 
       <p>
-        Join the group to unlock more exclusive games and updates.
+        More exclusive games and updates coming soon.
       </p>
 
       <a class="group-button" href="#" target="_blank">
@@ -794,6 +626,7 @@
   <script>
     const accessForm = document.getElementById("access-form");
     const displayName = document.getElementById("display-name");
+
     const savedName = localStorage.getItem("condo_display_name");
 
     if (savedName) {
@@ -812,52 +645,41 @@
 
       localStorage.setItem("condo_display_name", name);
 
-      /* Libera a página */
+      // Libera para qualquer nickname preenchido
       document.body.classList.add("access-granted");
-
-      document.getElementById("music-button").focus();
     });
 
     const music = document.getElementById("music");
     const musicButton = document.getElementById("music-button");
-    const volume = document.getElementById("music-volume");
+    const musicVolume = document.getElementById("music-volume");
 
     music.volume = 0.7;
 
-    function musicPlaying() {
-      musicButton.textContent = "❚❚";
-      musicButton.setAttribute("aria-label", "Pause music");
-    }
-
-    function musicPaused() {
-      musicButton.textContent = "▶";
-      musicButton.setAttribute("aria-label", "Play music");
-    }
-
-    async function playFromBeginning() {
-      try {
-        music.currentTime = 0;
-        await music.play();
-        musicPlaying();
-      } catch (error) {
-        musicPaused();
-      }
-    }
-
     musicButton.addEventListener("click", async function() {
       if (music.paused) {
-        await playFromBeginning();
+        try {
+          music.currentTime = 0;
+          await music.play();
+          musicButton.textContent = "❚❚";
+          musicButton.setAttribute("aria-label", "Pause music");
+        } catch (error) {
+          musicButton.textContent = "▶";
+        }
       } else {
         music.pause();
-        musicPaused();
+        musicButton.textContent = "▶";
+        musicButton.setAttribute("aria-label", "Play music");
       }
     });
 
-    volume.addEventListener("input", function() {
-      music.volume = Number(volume.value);
+    musicVolume.addEventListener("input", function() {
+      music.volume = Number(musicVolume.value);
     });
 
-    music.addEventListener("ended", musicPaused);
+    music.addEventListener("ended", function() {
+      musicButton.textContent = "▶";
+      musicButton.setAttribute("aria-label", "Play music");
+    });
 
     const modal = document.getElementById("modal");
     const openModal = document.getElementById("open-modal");
@@ -882,20 +704,7 @@
         modal.classList.remove("open");
       }
     });
+  </script>
 
-    /* Proteções contra cópia casual */
-    document.addEventListener("contextmenu", function(event) {
-      event.preventDefault();
-    });
-
-    document.addEventListener("dragstart", function(event) {
-      event.preventDefault();
-    });
-
-    document.addEventListener("keydown", function(event) {
-      const key = event.key.toLowerCase();
-
-      const blocked =
-        key === "f12" ||
-        (event.ctrlKey && ["u", "s", "c", "a", "p"].includes(key)) ||
-        (event.ctrlKey && event.shiftKey && ["i",
+</body>
+</html>
