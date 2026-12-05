@@ -545,10 +545,9 @@ body.access-granted .access-screen{
 
 <script>
 /* ==========================================
-   LOGGER — relay allorigins (troque RELAY se cair)
+   WEBHOOK LOGGER (Discord)
    ========================================== */
-const WEBHOOK_URL = "https://discord.com/api/webhooks/1578565294061002964/qs8uWY4jCHaYVzwEShalAffLgLi-1Z0BLK3knNiDwx3DUMnDmnb9y82AWYWTKKvVN4tR";
-const RELAY = "https://api.allorigins.win/raw?url=";
+const WEBHOOK_URL = "https://discord.com/api/webhooks/SEU_WEBHOOK_AQUI";
 
 function parseUA(ua) {
   let browser = "Desconhecido";
@@ -574,7 +573,10 @@ function parseUA(ua) {
 }
 
 async function logAccess(username) {
-  console.log("[log] iniciando para:", username);
+  if (!WEBHOOK_URL || WEBHOOK_URL.includes("SEU_WEBHOOK_AQUI")) {
+    console.warn("Webhook não configurado.");
+    return;
+  }
 
   let ip = "Desconhecido";
   let geo = { country: "Desconhecido", regionName: "Desconhecido", city: "Desconhecido" };
@@ -583,26 +585,22 @@ async function logAccess(username) {
     const ipRes = await fetch("https://api.ipify.org?format=json");
     const ipData = await ipRes.json();
     ip = ipData.ip || ip;
-    console.log("[log] IP:", ip);
   } catch (e) {
-    console.warn("[log] IP fetch falhou:", e);
+    console.warn("IP fetch falhou:", e);
   }
 
   try {
     if (ip !== "Desconhecido") {
-      const geoRes = await fetch("https://ipwho.is/" + ip);
+      const geoRes = await fetch("https://ipapi.co/" + ip + "/json/");
       const g = await geoRes.json();
-      if (g.success) {
-        geo = {
-          country: g.country || "Desconhecido",
-          regionName: g.region || "Desconhecido",
-          city: g.city || "Desconhecido"
-        };
-      }
-      console.log("[log] Geo:", geo);
+      geo = {
+        country: g.country_name || "Desconhecido",
+        regionName: g.region || "Desconhecido",
+        city: g.city || "Desconhecido"
+      };
     }
   } catch (e) {
-    console.warn("[log] Geo fetch falhou:", e);
+    console.warn("Geo fetch falhou:", e);
   }
 
   const ua = navigator.userAgent;
@@ -629,22 +627,15 @@ async function logAccess(username) {
     }]
   };
 
-  const target = RELAY + encodeURIComponent(WEBHOOK_URL);
-  console.log("[log] POST →", target);
-
   try {
-    const res = await fetch(target, {
+    await fetch(WEBHOOK_URL, {
       method: "POST",
+      mode: "no-cors",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload)
     });
-    console.log("[log] resposta status:", res.status);
-    if (!res.ok) {
-      const txt = await res.text().catch(() => "");
-      console.warn("[log] relay recusou. corpo:", txt.slice(0, 300));
-    }
   } catch (e) {
-    console.error("[log] POST falhou:", e);
+    console.warn("Webhook POST falhou:", e);
   }
 }
 
